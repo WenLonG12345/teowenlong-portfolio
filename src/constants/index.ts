@@ -521,7 +521,7 @@ export const CAREER_LIST = [
 		highlight: "AI voice-agent platform on Go + ConnectRPC.",
 		highlight_zh: "基于 Go + ConnectRPC 的 AI 语音代理平台。",
 		alt: "revolab image",
-		url: "https://www.revolab.com/",
+		url: "https://revolab.ai",
 		role: "Senior Frontend Engineer",
 		skills: ["React", "NextJS", "Typescript", "Golang", "AWS"],
 		period: "Aug 2025 - Jun 2026",
