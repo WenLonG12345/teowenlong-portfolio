@@ -160,7 +160,7 @@ const COUNTS: Record<string, number> = {
 			"p-1.5 max-lg:fixed max-lg:inset-x-3 max-lg:bottom-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:z-40 max-lg:bg-card/90 max-lg:shadow-lg max-lg:backdrop-blur-md",
 		)}
 	>
-		<ul class="grid grid-cols-5 gap-0.5 list-none lg:flex lg:flex-col">
+		<ul class="rail-links grid grid-cols-5 gap-0.5 list-none lg:flex lg:flex-col">
 			{
 				NAV_ITEM_LIST.map(({ href, label }) => {
 					const active = href === "/" ? isHome : pathname.startsWith(href);

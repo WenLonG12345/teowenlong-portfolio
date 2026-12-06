@@ -343,14 +343,26 @@ body {
  * final state. Scroll-linked pieces follow the finger, so they stay on under
  * reduced motion; entrances switch off. */
 
-/* page to page: native cross-document view transitions (Chromium 126+, Safari 18.2+) */
-@view-transition {
-	navigation: auto;
+/* page to page: native cross-document view transitions (Chromium 126+, Safari 18.2+).
+ * lg+ only: on phones the collapsing browser toolbar resizes the viewport between the
+ * old and new snapshots, so the whole page shrinks then snaps back mid-transition. */
+@media (width >= 64rem) {
+	@view-transition {
+		navigation: auto;
+	}
 }
 
 /* the active nav pill glides between rows across page loads (was layoutId) */
 .rail-active {
 	view-transition-name: rail-active;
+}
+/* transition layers paint in tree order, so the pill would cover the labels mid-glide;
+ * lift the labels into their own layer on top */
+.rail-links {
+	view-transition-name: rail-links;
+}
+::view-transition-group(rail-links) {
+	z-index: 1;
 }
 ::view-transition-group(rail-active) {
 	animation-duration: 0.4s;
