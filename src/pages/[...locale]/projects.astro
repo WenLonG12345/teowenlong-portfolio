@@ -1,0 +1,134 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import Img from "@/components/Img.astro";
+import OriginBadge from "@/components/OriginBadge.astro";
+import { arrowOut, tile, tileLift } from "@/components/tile";
+import { ALL_PROJECTS as ALL, projectAlt } from "@/constants";
+import { getT, localeParams, toLocale } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { cn } from "@/utils/cn";
+
+export const getStaticPaths = localeParams;
+
+const locale = toLocale(Astro.currentLocale);
+const t = getT(locale);
+
+// "project.works" → "works": the radio value the CSS filter below keys on
+const slug = (category: string) => category.replace("project.", "");
+const FILTERS = [
+	{ value: "all", label: t("project.all"), count: ALL.length },
+	...["project.freelance", "project.works", "project.opensource"].map((c) => ({
+		value: slug(c),
+		label: t(c),
+		count: ALL.filter((p) => p.category === c).length,
+	})),
+];
+---
+
+<Layout path="/projects" title={t("project.title")} description={t("project.lede")}>
+	<div class="projects flex flex-col gap-8">
+		<header class="flex flex-col gap-3">
+			<h1 class="text-4xl font-bold tracking-tight font-display md:text-5xl">
+				{t("project.title")}
+			</h1>
+			<p class="max-w-[56ch] text-muted-foreground">{t("project.lede")}</p>
+		</header>
+
+		{/* CSS-only filter: a radio group; :has() hides the other categories (was useState + motion) */}
+		<fieldset class="flex flex-wrap gap-2">
+			<legend class="sr-only">{t("project.filter")}</legend>
+			{
+				FILTERS.map((f) => (
+					<label class="relative inline-flex items-center gap-2 px-4 text-sm font-medium rounded-full cursor-pointer select-none min-h-10 transition-colors duration-200 text-muted-foreground hover:text-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
+						<input
+							type="radio"
+							name="filter"
+							value={f.value}
+							checked={f.value === "all"}
+							class="sr-only"
+						/>
+						{f.label}
+						<span class="font-mono text-xs opacity-70">{f.count}</span>
+					</label>
+				))
+			}
+		</fieldset>
+
+		<ul class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+			{
+				ALL.map((project) => {
+					const Tag = project.link ? "a" : "div";
+					return (
+						<li data-cat={slug(project.category)}>
+							<Tag
+								{...(project.link && {
+									href: project.link,
+									target: "_blank",
+									rel: "noopener noreferrer",
+								})}
+								class={cn(
+									tile,
+									project.link && tileLift,
+									project.link && "group",
+									"flex flex-col h-full overflow-hidden",
+								)}
+							>
+								<div class="relative overflow-hidden aspect-16/10 bg-muted">
+									<Img
+										src={project.imageUrl}
+										alt={projectAlt(project, locale)}
+										widths={[400, 640, 840]}
+										sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
+										class="absolute inset-0 object-cover size-full transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+									/>
+									<OriginBadge category={project.category} />
+									{!project.link && (
+										<span class="absolute top-3 right-3 px-2.5 py-1 text-xs rounded-full bg-card/90 text-muted-foreground">
+											{t("project.private")}
+										</span>
+									)}
+								</div>
+								<div class="flex flex-col flex-1 gap-3 p-4">
+									<p class="font-semibold">
+										{project.name}
+										{project.link && <ArrowUpRight aria-hidden="true" class={arrowOut} />}
+									</p>
+									<p class="text-sm leading-relaxed text-muted-foreground line-clamp-3">
+										{locale === "zh" ? (project.summary_zh ?? project.summary) : project.summary}
+									</p>
+									<div class="flex flex-wrap gap-1.5 mt-auto">
+										{project.tech.slice(0, 4).map((tech) => (
+											<span class="px-2.5 py-1 text-xs rounded-full bg-secondary">{tech}</span>
+										))}
+									</div>
+								</div>
+							</Tag>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</div>
+</Layout>
+
+<style>
+	.projects:has(input[value="freelance"]:checked) li:not([data-cat="freelance"]),
+	.projects:has(input[value="works"]:checked) li:not([data-cat="works"]),
+	.projects:has(input[value="opensource"]:checked) li:not([data-cat="opensource"]) {
+		display: none;
+	}
+
+	/* cards that come back after a filter change fade in (was AnimatePresence) */
+	@media (prefers-reduced-motion: no-preference) {
+		li {
+			transition:
+				opacity 0.3s var(--ease-out),
+				scale 0.3s var(--ease-out),
+				display 0.3s allow-discrete;
+			@starting-style {
+				opacity: 0;
+				scale: 0.96;
+			}
+		}
+	}
+</style>

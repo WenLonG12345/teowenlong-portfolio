@@ -1,0 +1,142 @@
+---
+import {
+	ArrowUpRight,
+	AudioLines,
+	Bot,
+	Cable,
+	Globe,
+	Smartphone,
+	Sparkles,
+	Zap,
+} from "@lucide/astro";
+import Img from "@/components/Img.astro";
+import { arrowOut, cascade, tile, tileLabel } from "@/components/tile";
+import { ALL_PROJECTS, SKILL_LIST } from "@/constants";
+import { getT, toLocale } from "@/i18n";
+import { cn } from "@/utils/cn";
+
+const t = getT(toLocale(Astro.currentLocale));
+
+const ICON: Record<string, string> = Object.fromEntries(
+	SKILL_LIST.map((s) => [s.name, s.icon]),
+);
+ICON["React Native"] = ICON.React;
+// no logo file for these; a glyph keeps every chip the same shape
+const GLYPH: Record<string, typeof Cable> = {
+	ConnectRPC: Cable,
+	FastAPI: Zap,
+	"home.ai_streaming": Sparkles,
+	"home.ai_voice": AudioLines,
+};
+
+// what each layer of the stack covers; names without a logo in SKILL_LIST render as plain chips
+const RANGE = [
+	{
+		layer: "interface",
+		items: ["React", "NextJS", "Typescript", "TailwindCSS"],
+	},
+	{ layer: "services", items: ["Golang", "ConnectRPC", "FastAPI"] },
+	{ layer: "ai", items: ["home.ai_streaming", "home.ai_voice"] },
+	{ layer: "cloud", items: ["AWS", "Cloudflare", "CI/CD"] },
+	{ layer: "mobile", items: ["Android", "Kotlin", "React Native"] },
+];
+
+// outcomes, not tools (that's Range): each kind of work with two real, linked examples
+const project = (name: string) => ({
+	name,
+	link: ALL_PROJECTS.find((x) => x.name === name)?.link ?? "",
+});
+const BUILD = [
+	{
+		key: "ai",
+		icon: Bot,
+		examples: [project("ILMUChat"), project("Revocall")],
+	},
+	{
+		key: "web",
+		icon: Globe,
+		examples: [project("Astro News Portals"), project("Regal Global")],
+	},
+	{
+		key: "mobile",
+		icon: Smartphone,
+		// store listings as linked from ilmu.ai
+		examples: [
+			{
+				name: "ILMUChat Android",
+				link: "https://play.google.com/store/apps/details?id=com.ytlailabs.ilmu.chat",
+			},
+			{
+				name: "ILMUChat iOS",
+				link: "https://apps.apple.com/app/ilmuchat/id6748936268",
+			},
+		],
+	},
+];
+---
+
+<div id="about" class={cn(cascade, "grid grid-cols-1 gap-3.5")}>
+	<div class={cn(tile, "flex flex-col gap-5 p-5 sm:p-6")}>
+		<h2 class={tileLabel}>{t("home.build.label")}</h2>
+		{/* hairline-divided columns, not nested cards; stacks below md */}
+		<div class="grid gap-5 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
+			{
+				BUILD.map(({ key, icon: Icon, examples }) => (
+					<div class="flex flex-col gap-2 max-md:border-t max-md:border-border max-md:pt-5 max-md:first:border-t-0 max-md:first:pt-0 md:px-5 md:first:pl-0 md:last:pr-0">
+						<span class="grid mb-1 rounded-xl size-9 place-items-center bg-primary/10 text-primary-strong">
+							<Icon aria-hidden="true" class="size-4.5" />
+						</span>
+						<h3 class="text-lg font-semibold leading-snug font-display">
+							{t(`home.build.${key}.title`)}
+						</h3>
+						<p class="text-sm text-muted-foreground">{t(`home.build.${key}.body`)}</p>
+						<p class="flex flex-wrap pt-1 mt-auto text-sm gap-x-3 gap-y-1">
+							{examples.map((p) => (
+								<a
+									href={p.link}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="font-medium rounded group hover:text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+								>
+									{p.name}
+									<ArrowUpRight aria-hidden="true" class={arrowOut} />
+								</a>
+							))}
+						</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+	<div class={cn(tile, "flex flex-col gap-4 p-5 sm:p-6")}>
+		<span class={tileLabel}>{t("home.range")}</span>
+		<dl class="flex flex-col gap-3.5">
+			{
+				RANGE.map(({ layer, items }) => (
+					<div class="grid gap-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-center">
+						<dt class="text-sm font-medium text-muted-foreground">
+							{t(`home.layers.${layer}`)}
+						</dt>
+						<dd class="flex flex-wrap gap-2">
+							{items.map((item) => {
+								const Glyph = GLYPH[item];
+								return (
+									<span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium rounded-full bg-secondary">
+										{ICON[item] ? (
+											<Img src={ICON[item]} width={14} height={14} alt="" aria-hidden="true" />
+										) : (
+											Glyph && (
+												<Glyph aria-hidden="true" class="size-3.5 text-primary-strong" />
+											)
+										)}
+										{item.startsWith("home.") ? t(item) : item}
+									</span>
+								);
+							})}
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</div>

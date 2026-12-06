@@ -1,0 +1,125 @@
+---
+import { ArrowRight, ArrowUpRight } from "@lucide/astro";
+import Img from "@/components/Img.astro";
+import OriginBadge from "@/components/OriginBadge.astro";
+import { arrowOut, cascade, tile, tileLift } from "@/components/tile";
+import {
+	ALL_PROJECTS as ALL,
+	FEATURED_PROJECTS,
+	projectAlt,
+} from "@/constants";
+import { getT, localePath, toLocale } from "@/i18n";
+import { cn } from "@/utils/cn";
+
+const locale = toLocale(Astro.currentLocale);
+const t = getT(locale);
+
+const [lead, ...rest] = FEATURED_PROJECTS.map((name) =>
+	ALL.find((p) => p.name === name),
+).filter((p) => p !== undefined);
+const caption = (p: (typeof ALL)[number]) =>
+	(locale === "zh" ? p.tagline_zh : p.tagline) ?? p.summary;
+
+const STUDIO_URL = "https://www.twlworks.com";
+// "Freelance builds ship through <studio>twlworks</studio>." → text around the link
+const [noteBefore, noteStudio, noteAfter] =
+	t("home.studio_note").split(/<\/?studio>/);
+
+const zoom =
+	"absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none";
+---
+
+{/* Home · projects: one wide featured tile, three small ones, and the archive tile. */}
+<section id="projects" class="flex flex-col gap-4">
+	<div class="flex flex-col gap-1">
+		<h2 class="text-2xl font-bold font-display">{t("home.projects")}</h2>
+		<p class="text-sm text-muted-foreground">
+			{noteBefore}<a
+				href={STUDIO_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="font-medium underline group text-foreground decoration-border underline-offset-4 hover:decoration-primary"
+				>{noteStudio}<ArrowUpRight aria-hidden="true" class={arrowOut} /></a
+			>{noteAfter}
+		</p>
+	</div>
+	<div class={cn(cascade, "grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3")}>
+		<div class="sm:col-span-2">
+			<a
+				href={lead.link}
+				target="_blank"
+				rel="noopener noreferrer"
+				class={cn(tile, tileLift, "group relative flex items-end h-full min-h-64 overflow-hidden")}
+			>
+				<Img
+					src={lead.imageUrl}
+					alt={projectAlt(lead, locale)}
+					widths={[400, 640, 800, 1040]}
+					sizes="(min-width: 768px) 520px, 100vw"
+					class={zoom}
+				/>
+				<OriginBadge category={lead.category} />
+				<div class="relative px-4 py-3 m-3.5 rounded-xl bg-card/95 backdrop-blur-sm">
+					<p class="font-semibold">
+						{lead.name}
+						<ArrowUpRight aria-hidden="true" class={arrowOut} />
+					</p>
+					<p class="text-[13px] text-muted-foreground">{caption(lead)}</p>
+				</div>
+			</a>
+		</div>
+
+		{
+			rest.map((project) => (
+				<div>
+					<a
+						href={project.link}
+						target="_blank"
+						rel="noopener noreferrer"
+						class={cn(tile, tileLift, "group flex flex-col h-full overflow-hidden")}
+					>
+						<div class="relative overflow-hidden aspect-16/10">
+							<Img
+								src={project.imageUrl}
+								alt={projectAlt(project, locale)}
+								widths={[320, 520, 640, 800]}
+								sizes="(min-width: 768px) 260px, 100vw"
+								class={zoom}
+							/>
+							<OriginBadge category={project.category} />
+						</div>
+						<div class="px-4 py-3.5">
+							<p class="font-semibold">
+								{project.name}
+								<ArrowUpRight aria-hidden="true" class={arrowOut} />
+							</p>
+							<p class="text-[13px] text-muted-foreground">{caption(project)}</p>
+						</div>
+					</a>
+				</div>
+			))
+		}
+
+		<div>
+			<a
+				href={localePath(locale, "/projects")}
+				class={cn(
+					tileLift,
+					"group flex flex-col justify-between h-full gap-6 p-5 border-[1.5px] border-dashed rounded-2xl border-primary min-h-36",
+				)}
+			>
+				<span class="flex justify-end">
+					<span class="grid shrink-0 rounded-full size-9 place-items-center border transition-colors duration-200 motion-reduce:transition-none border-primary/50 text-primary-strong group-hover:bg-primary group-hover:text-primary-foreground">
+						<ArrowRight
+							aria-hidden="true"
+							class="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
+						/>
+					</span>
+				</span>
+				<span class="text-2xl font-bold leading-tight font-display">
+					{t("home.all_projects", { count: ALL.length })}
+				</span>
+			</a>
+		</div>
+	</div>
+</section>

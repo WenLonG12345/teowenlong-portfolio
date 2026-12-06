@@ -1,0 +1,26 @@
+---
+import { BRAND_ICONS } from "./brand-icons";
+
+interface Props {
+	name: string;
+	size?: number;
+	class?: string;
+}
+const { name, size = 16, class: className } = Astro.props;
+const icon = BRAND_ICONS[name];
+---
+
+{
+	icon && (
+		<svg
+			viewBox={icon.viewBox}
+			width={size}
+			height={size}
+			fill="currentColor"
+			aria-hidden="true"
+			class={className}
+		>
+			<path d={icon.d} />
+		</svg>
+	)
+}

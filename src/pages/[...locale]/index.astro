@@ -1,0 +1,42 @@
+---
+import Experience from "@/components/sections/Experience.astro";
+import Hero from "@/components/sections/Hero.astro";
+import ProjectsBento from "@/components/sections/ProjectsBento.astro";
+import Writing from "@/components/sections/Writing.astro";
+import { METADATA } from "@/constants";
+import { getT, localeParams, toLocale } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { getPosts } from "@/utils/blog";
+import { jsonLd, PERSON } from "@/utils/seo";
+
+export const getStaticPaths = localeParams;
+
+const t = getT(toLocale(Astro.currentLocale));
+const [latest] = await getPosts();
+---
+
+<Layout path="/" description={t("rail.tagline")}>
+	<script
+		slot="head"
+		type="application/ld+json"
+		set:html={jsonLd({
+			"@graph": [
+				PERSON,
+				{
+					"@type": "WebSite",
+					"@id": `${METADATA.url}/#website`,
+					url: METADATA.url,
+					name: METADATA.name,
+					inLanguage: ["en", "zh"],
+					publisher: { "@id": PERSON["@id"] },
+				},
+			],
+		})}
+	/>
+	<div class="flex flex-col gap-14">
+		<Hero />
+		<Experience />
+		<ProjectsBento />
+		<Writing post={latest && { slug: latest.id, title: latest.data.title }} />
+	</div>
+</Layout>

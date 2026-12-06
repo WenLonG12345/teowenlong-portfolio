@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import { ArrowLeft } from "@lucide/astro";
+import ShareButtons from "@/components/ShareButtons.astro";
+import { tileLabel } from "@/components/tile";
+import { METADATA } from "@/constants";
+import { getT, LOCALES, localePath, toLocale } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { getPosts } from "@/utils/blog";
+import { longDate } from "@/utils/date";
+import { jsonLd, PERSON } from "@/utils/seo";
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return LOCALES.flatMap((l) =>
+		posts.map((post) => ({
+			params: { locale: l === "en" ? undefined : l, slug: post.id },
+			props: { post },
+		})),
+	);
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const locale = toLocale(Astro.currentLocale);
+const t = getT(locale);
+const path = `/blog/${post.id}`;
+const ogImage = `/og/blog/${post.id}.png`;
+const published = post.data.date.toISOString();
+---
+
+{/* posts are written once, in English: /zh/blog/* serves the same text, so both canonicalise to the English URL */}
+<Layout
+	path={path}
+	canonical={path}
+	alternates={false}
+	title={post.data.title}
+	description={post.data.description}
+	image={{ url: ogImage, width: 1200, height: 630, alt: post.data.title }}
+	article={{ publishedTime: published, tags: post.data.tags }}
+>
+	<script
+		slot="head"
+		type="application/ld+json"
+		set:html={jsonLd({
+			"@type": "BlogPosting",
+			headline: post.data.title,
+			description: post.data.description,
+			datePublished: published,
+			url: `${METADATA.url}${path}`,
+			mainEntityOfPage: `${METADATA.url}${path}`,
+			image: `${METADATA.url}${ogImage}`,
+			keywords: post.data.tags.join(", "),
+			inLanguage: "en",
+			author: { "@id": PERSON["@id"], name: PERSON.name, url: PERSON.url },
+		})}
+	/>
+	<div aria-hidden="true" class="reading-progress fixed inset-x-0 top-0 z-50 h-0.5 bg-primary"></div>
+	<article class="max-w-3xl">
+		<a
+			href={localePath(locale, "/blog")}
+			class="inline-flex items-center gap-2 mb-10 text-sm font-medium text-muted-foreground hover:text-foreground"
+		>
+			<ArrowLeft class="size-4" aria-hidden="true" />
+			{t("blog.back")}
+		</a>
+
+		<header class="flex flex-col gap-4 mb-10">
+			<span class={tileLabel}>{longDate(post.data.date)}</span>
+			<h1 class="text-4xl font-bold leading-tight tracking-tight font-display md:text-5xl">
+				{post.data.title}
+			</h1>
+			<p class="text-lg text-muted-foreground">{post.data.description}</p>
+			<div class="flex flex-wrap gap-1.5">
+				{
+					post.data.tags.map((tag) => (
+						<span class="px-2.5 py-1 text-xs rounded-full bg-primary/10 text-primary-strong">
+							{tag}
+						</span>
+					))
+				}
+			</div>
+			<ShareButtons title={post.data.title} slug={post.id} />
+		</header>
+
+		{
+			post.data.coverImage && (
+				<div class="relative w-full mb-10 overflow-hidden border h-70 md:h-95 rounded-2xl border-border">
+					<Image
+						src={post.data.coverImage}
+						alt={post.data.title}
+						widths={[640, 960, 1280, 1536]}
+						sizes="(min-width: 768px) 768px, 100vw"
+						priority
+						class="absolute inset-0 object-cover size-full"
+					/>
+				</div>
+			)
+		}
+
+		<div class="prose">
+			<Content />
+		</div>
+
+		<div class="pt-8 mt-12 border-t border-border">
+			<ShareButtons title={post.data.title} slug={post.id} />
+		</div>
+	</article>
+</Layout>

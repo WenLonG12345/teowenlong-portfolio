@@ -4,10 +4,14 @@
  * contrast: ink on card 15.6 · muted on card 6.7 · amber-ink on amber 7.4 — all pass at size
  * pre-emit critique: P5 H5 E4 S5 R5 V4
  */
+/** @jsxImportSource react */
+// Build-time only: satori turns this JSX into SVG, resvg into PNG. React never reaches the browser.
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { Resvg } from "@resvg/resvg-js";
 import type { ReactNode } from "react";
+import satori from "satori";
 import { METADATA } from "@/constants";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -39,8 +43,7 @@ export const OG_FONTS = [
 	face("Manrope-600", "Body", 600),
 ];
 
-// ponytail: pre-resized to 440px/23KB so the route stays under ImageResponse's 500KB cap.
-// Re-run sips on profile_picture.png if the photo changes.
+// ponytail: pre-resized 440px copy of profile_picture.png; re-run sips on it if the photo changes.
 const avatar = readFileSync(join(process.cwd(), "src/assets/og-avatar.jpg"));
 const AVATAR_SRC = `data:image/jpeg;base64,${avatar.toString("base64")}`;
 
@@ -104,7 +107,6 @@ export const OgCard = ({
 						border: `6px solid ${c.amber}`,
 					}}
 				>
-					{/* biome-ignore lint/performance/noImgElement: satori renders plain <img>; next/image can't run here */}
 					<img
 						src={AVATAR_SRC}
 						width={204}
@@ -160,3 +162,12 @@ export const OgByline = ({ right }: { right: string }) => (
 		<div style={{ display: "flex" }}>{right}</div>
 	</div>
 );
+
+/** Renders an OG card to PNG bytes for a static endpoint. */
+export async function renderOg(node: ReactNode) {
+	const svg = await satori(node, { ...OG_SIZE, fonts: OG_FONTS });
+	const png = new Resvg(svg).render().asPng();
+	return new Response(new Uint8Array(png), {
+		headers: { "Content-Type": "image/png" },
+	});
+}

@@ -1,0 +1,116 @@
+---
+import "@/styles/global.css";
+import { Font } from "astro:assets";
+import Rail from "@/components/Rail.astro";
+import { METADATA } from "@/constants";
+import { LOCALES, localePath, toLocale } from "@/i18n";
+import { abs, OG_IMAGE } from "@/utils/seo";
+
+interface Props {
+	/** omitted on home: the site title (name + role) is the home title */
+	title?: string;
+	description: string;
+	/** unlocalized path, e.g. "/about" */
+	path: string;
+	/** false for pages that exist in one language only (blog posts) */
+	alternates?: boolean;
+	/** canonical path override (blog posts point the /zh copy at the English one) */
+	canonical?: string;
+	image?: { url: string; width: number; height: number; alt: string };
+	article?: { publishedTime: string; tags: string[] };
+}
+
+const {
+	title,
+	description,
+	path,
+	alternates = true,
+	canonical,
+	image = OG_IMAGE,
+	article,
+} = Astro.props;
+
+const locale = toLocale(Astro.currentLocale);
+const fullTitle = title
+	? METADATA.titleTemplate.replace("%s", title)
+	: METADATA.title;
+const ogTitle = title ?? METADATA.title;
+const url = abs(canonical ?? localePath(locale, path));
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={url} />
+		{
+			alternates && (
+				<>
+					{LOCALES.map((l) => (
+						<link rel="alternate" hreflang={l} href={abs(localePath(l, path))} />
+					))}
+					<link rel="alternate" hreflang="x-default" href={abs(localePath("en", path))} />
+				</>
+			)
+		}
+		<meta name="application-name" content={METADATA.name} />
+		<meta name="author" content={METADATA.name} />
+		<meta name="generator" content={Astro.generator} />
+
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="icon" href="/images/android/android-192-192.png" type="image/png" sizes="192x192" />
+		<link rel="apple-touch-icon" href="/images/android/android-192-192.png" />
+		<link rel="manifest" href="/manifest.json" />
+		<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#100f0e" media="(prefers-color-scheme: dark)" />
+		<link rel="sitemap" href="/sitemap.xml" />
+
+		<meta property="og:type" content={article ? "article" : "website"} />
+		<meta property="og:site_name" content={METADATA.name} />
+		<meta property="og:locale" content={locale === "zh" ? "zh_CN" : "en_US"} />
+		<meta property="og:url" content={url} />
+		<meta property="og:title" content={ogTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={abs(image.url)} />
+		<meta property="og:image:width" content={String(image.width)} />
+		<meta property="og:image:height" content={String(image.height)} />
+		<meta property="og:image:alt" content={image.alt} />
+		{
+			article && (
+				<>
+					<meta property="article:published_time" content={article.publishedTime} />
+					<meta property="article:author" content={METADATA.url} />
+					{article.tags.map((tag) => (
+						<meta property="article:tag" content={tag} />
+					))}
+				</>
+			)
+		}
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={ogTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={abs(image.url)} />
+
+		<Font cssVariable="--font-bricolage" preload={[{ weight: 700 }]} />
+		<Font cssVariable="--font-manrope" preload={[{ weight: 400 }]} />
+		<Font cssVariable="--font-jetbrains" />
+		<slot name="head" />
+	</head>
+	<body class="min-h-screen bg-background font-sans text-foreground antialiased">
+		{/* Feature Stack shell: pinned rail left, bento content right */}
+		<div class="flex flex-col max-w-6xl px-5 mx-auto sm:px-8 lg:flex-row lg:gap-16 lg:px-10">
+			<Rail />
+			<main class="flex-1 min-w-0 max-lg:pb-20 lg:py-20">
+				<div class="animate-rise motion-reduce:animate-none">
+					<slot />
+				</div>
+				<footer class="pt-16 pb-10 text-sm text-muted-foreground">
+					© {new Date().getFullYear()} Teo Wen Long
+				</footer>
+			</main>
+		</div>
+	</body>
+</html>

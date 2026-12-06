@@ -1,0 +1,174 @@
+---
+import { ArrowUpRight, Check, Copy } from "@lucide/astro";
+import CopyButton from "@/components/CopyButton.astro";
+import {
+	arrowOut,
+	cascade,
+	tile,
+	tileLabel,
+	tileLift,
+} from "@/components/tile";
+import { SITE_CONFIG } from "@/constants";
+import { getT, localeParams, toLocale } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { cn } from "@/utils/cn";
+
+export const getStaticPaths = localeParams;
+
+const t = getT(toLocale(Astro.currentLocale));
+const EMAIL = SITE_CONFIG.contact.email;
+const SUBJECTS = ["subject_job", "subject_project", "subject_hello"];
+const PROFILES = SITE_CONFIG.footer.accounts.filter((a) =>
+	a.url.startsWith("https://"),
+);
+
+const label = "text-sm font-medium leading-none";
+const control =
+	"flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 user-invalid:border-destructive";
+---
+
+<Layout path="/contact" title={t("contact.title")} description={t("contact.lede")}>
+	<div class="flex flex-col gap-10">
+		<header class="flex flex-col gap-3">
+			<h1 class="text-4xl font-bold tracking-tight font-display md:text-5xl">
+				{t("contact.title")}
+			</h1>
+			<p class="max-w-[56ch] text-muted-foreground">{t("contact.lede")}</p>
+		</header>
+
+		<div class={cn(cascade, "grid grid-cols-1 gap-3.5 md:grid-cols-3")}>
+			<div class="flex flex-col justify-between gap-6 p-6 rounded-2xl bg-primary text-primary-foreground md:col-span-2">
+				<span class={cn(tileLabel, "text-primary-foreground/70")}>{t("contact.email_label")}</span>
+				<div class="flex flex-wrap items-center justify-between gap-4">
+					<a
+						href={`mailto:${EMAIL}`}
+						class="text-2xl font-bold wrap-anywhere font-display hover:underline underline-offset-4"
+					>
+						{EMAIL}
+					</a>
+					<CopyButton
+						text={EMAIL}
+						label={t("contact.copy")}
+						done={t("contact.copied")}
+						class="inline-flex items-center gap-2 px-4 text-sm font-semibold transition-colors border rounded-xl min-h-11 border-primary-foreground/30 hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
+					>
+						<Copy aria-hidden="true" class="size-[1em]" />
+					</CopyButton>
+				</div>
+			</div>
+
+			<div>
+				<a
+					href={SITE_CONFIG.resume.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					class={cn(tile, tileLift, "group flex flex-col justify-between h-full gap-6 p-6")}
+				>
+					<span class={tileLabel}>{t("contact.resume_title")}</span>
+					<span>
+						<span class="block text-2xl font-bold font-display">
+							{t("rail.resume")}
+							<ArrowUpRight aria-hidden="true" class={arrowOut} />
+						</span>
+						<span class="text-sm text-muted-foreground">{t("contact.resume_body")}</span>
+					</span>
+				</a>
+			</div>
+
+			<div class={cn(tile, "flex flex-col gap-4 p-6")}>
+				<span class={tileLabel}>{t("contact.elsewhere")}</span>
+				<ul class="flex flex-col gap-1 list-none">
+					{
+						PROFILES.map((p) => (
+							<li>
+								<a
+									href={p.url}
+									target="_blank"
+									rel="me noopener noreferrer"
+									class="flex items-center justify-between py-2 font-medium border-b group border-border hover:text-primary-strong"
+								>
+									{p.name}
+									<ArrowUpRight aria-hidden="true" class={arrowOut} />
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class={cn(tile, "p-6 md:col-span-2")}>
+				<div id="contact-sent" hidden class="flex-col items-start gap-3 py-8 [&:not([hidden])]:flex animate-rise motion-reduce:animate-none">
+					<span class="inline-flex items-center justify-center rounded-full size-10 bg-primary/15 text-primary-strong">
+						<Check size={20} aria-hidden="true" />
+					</span>
+					<p class="text-xl font-bold font-display">{t("contact.sent_success_title")}</p>
+					<p class="text-sm text-muted-foreground">{t("contact.sent_success_desc")}</p>
+					<button
+						type="button"
+						id="contact-again"
+						class="inline-flex items-center justify-center h-10 px-4 mt-2 text-sm font-medium border rounded-xl border-input bg-background hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+					>
+						{t("contact.send_another")}
+					</button>
+				</div>
+
+				{/* Native validation (was react-hook-form + zod). Without JS the form still opens a mailto: with subject + body; the script adds the name and email to the body. */}
+				<form id="contact-form" action={`mailto:${EMAIL}`} method="get" class="grid gap-4">
+					<p class={cn(tileLabel, "mb-1")}>{t("contact.form_title")}</p>
+					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<div class="space-y-2">
+							<label for="firstName" class={label}>{t("contact.first_name")}</label>
+							<input id="firstName" name="firstName" required minlength="2" maxlength="255" autocomplete="given-name" class={cn(control, "h-10")} />
+						</div>
+						<div class="space-y-2">
+							<label for="lastName" class={label}>{t("contact.last_name")}</label>
+							<input id="lastName" name="lastName" required minlength="2" maxlength="255" autocomplete="family-name" class={cn(control, "h-10")} />
+						</div>
+					</div>
+					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<div class="space-y-2">
+							<label for="email" class={label}>{t("contact.email")}</label>
+							<input id="email" name="email" type="email" required autocomplete="email" class={cn(control, "h-10")} />
+						</div>
+						<div class="space-y-2">
+							<label for="subject" class={label}>{t("contact.subject")}</label>
+							<select id="subject" name="subject" class={cn(control, "h-10")}>
+								{SUBJECTS.map((key) => <option>{t(`contact.${key}`)}</option>)}
+							</select>
+						</div>
+					</div>
+					<div class="space-y-2">
+						<label for="message" class={label}>{t("contact.message")}</label>
+						<textarea
+							id="message"
+							name="body"
+							rows="5"
+							placeholder={t("contact.message_placeholder")}
+							class={cn(control, "min-h-20 resize-none")}></textarea>
+					</div>
+					<button class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium transition-colors justify-self-start rounded-xl min-h-11 bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+						{t("contact.send_message")}
+					</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</Layout>
+
+<script define:vars={{ EMAIL }}>
+	const form = document.getElementById("contact-form");
+	const sent = document.getElementById("contact-sent");
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const f = Object.fromEntries(new FormData(form));
+		const body = `Hello, I am ${f.firstName} ${f.lastName} (${f.email}).\n\n${f.body}`;
+		window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(body)}`;
+		form.reset();
+		form.hidden = true;
+		sent.hidden = false;
+	});
+	document.getElementById("contact-again").addEventListener("click", () => {
+		sent.hidden = true;
+		form.hidden = false;
+	});
+</script>

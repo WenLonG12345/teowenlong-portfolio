@@ -1,0 +1,26 @@
+---
+import { Languages } from "@lucide/astro";
+import { focusRing } from "@/components/tile";
+import { localePath, stripLocale, toLocale } from "@/i18n";
+import { cn } from "@/utils/cn";
+
+// Two locales, so the switch is a single link to the other one (was a dropdown).
+const locale = toLocale(Astro.currentLocale);
+const other = locale === "en" ? "zh" : "en";
+const href = localePath(other, stripLocale(Astro.url.pathname));
+---
+
+<a
+	href={href}
+	hreflang={other}
+	lang={other}
+	aria-label={other === "zh" ? "简体中文" : "English"}
+	title={other === "zh" ? "简体中文" : "English"}
+	class={cn(
+		"inline-flex items-center h-9 gap-1.5 px-2 font-mono text-xs rounded-lg transition-colors duration-200 text-muted-foreground hover:bg-muted hover:text-foreground",
+		focusRing,
+	)}
+>
+	<Languages size={16} aria-hidden="true" />
+	{other === "zh" ? "中文" : "EN"}
+</a>

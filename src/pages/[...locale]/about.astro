@@ -1,0 +1,125 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import Img from "@/components/Img.astro";
+import { arrowOut, cascade, tile } from "@/components/tile";
+import { CAREER_LIST, EDUCATION_LIST, SKILL_LIST } from "@/constants";
+import { getT, localeParams, toLocale } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { cn } from "@/utils/cn";
+
+export const getStaticPaths = localeParams;
+
+const locale = toLocale(Astro.currentLocale);
+const t = getT(locale);
+---
+
+<Layout path="/about" title={t("about.title")} description={t("about.lede")}>
+	<div class="flex flex-col gap-14">
+		<header class="flex flex-col gap-3">
+			<h1 class="text-4xl font-bold tracking-tight font-display md:text-5xl">
+				{t("about.title")}
+			</h1>
+			<p class="max-w-[56ch] text-muted-foreground">{t("about.lede")}</p>
+		</header>
+
+		{/* every role as a full-width tile with its scope and stack */}
+		<section class="flex flex-col gap-4">
+			<h2 class="text-2xl font-bold font-display">{t("about.title_career")}</h2>
+			<div class={cn(cascade, "flex flex-col gap-3.5")}>
+				{
+					CAREER_LIST.map((career) => (
+						<div class={cn(tile, "flex flex-col gap-4 p-5 sm:p-6")}>
+							<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+								<Img
+									src={career.logo}
+									alt=""
+									width={44}
+									height={44}
+									class="object-cover border rounded-xl size-11 border-border"
+								/>
+								<div class="flex-1 min-w-48">
+									<a
+										href={career.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="font-semibold group hover:text-primary-strong"
+									>
+										{career.title}
+										<ArrowUpRight aria-hidden="true" class={arrowOut} />
+									</a>
+									<p class="text-sm text-muted-foreground">{career.role}</p>
+								</div>
+								<p class="font-mono text-xs text-muted-foreground">{career.period}</p>
+							</div>
+							<ul class="flex flex-col gap-2 pl-4 text-[15px] leading-relaxed list-disc marker:text-primary text-foreground/85">
+								{(locale === "zh" ? career.job_scope_zh : career.job_scope)?.map((job) => (
+									<li>{job}</li>
+								))}
+							</ul>
+							<div class="flex flex-wrap gap-1.5">
+								{career.skills.map((skill) => (
+									<span class="px-2.5 py-1 text-xs rounded-full bg-primary/10 text-primary-strong">
+										{skill}
+									</span>
+								))}
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="flex flex-col gap-4">
+			<h2 class="text-2xl font-bold font-display">{t("home.stack")}</h2>
+			<ul class={cn(tile, "flex flex-wrap gap-2 p-5")}>
+				{
+					SKILL_LIST.map((skill) => (
+						<li class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium rounded-full bg-secondary">
+							<Img src={skill.icon} width={14} height={14} alt="" aria-hidden="true" />
+							{skill.name}
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		{/* education as two side-by-side tiles */}
+		<section class="flex flex-col gap-4">
+			<h2 class="text-2xl font-bold font-display">{t("about.title_education")}</h2>
+			<div class={cn(cascade, "grid grid-cols-1 gap-3.5 md:grid-cols-2")}>
+				{
+					EDUCATION_LIST.map((education) => (
+						<div class={cn(tile, "flex flex-col gap-4 p-5")}>
+							<div class="flex items-center gap-3">
+								<Img
+									src={education.logo}
+									alt=""
+									width={40}
+									height={40}
+									class="object-cover border rounded-lg size-10 border-border"
+								/>
+								<div class="min-w-0">
+									<a
+										href={education.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="font-semibold hover:text-primary-strong"
+									>
+										{education.title}
+									</a>
+									<p class="font-mono text-xs text-muted-foreground">{education.period}</p>
+								</div>
+							</div>
+							<p class="text-sm text-foreground/85">{education.role}</p>
+							<div class="flex flex-wrap gap-1.5 mt-auto">
+								{education.skills.map((skill) => (
+									<span class="px-2.5 py-1 text-xs rounded-full bg-secondary">{skill}</span>
+								))}
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</section>
+	</div>
+</Layout>
