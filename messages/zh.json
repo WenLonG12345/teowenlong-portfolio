@@ -12,7 +12,7 @@
 		"projects": "项目",
 		"all_projects": "全部 {count} 个项目",
 		"all_writing": "全部文章",
-		"contact_cta": "聊聊这个职位",
+		"contact_cta": "聊聊职位或项目",
 		"range": "能力范围",
 		"layers": {
 			"interface": "界面",
@@ -40,7 +40,9 @@
 				"title": "移动应用",
 				"body": "上架 Google Play 与 App Store 的 Android 和 iOS 应用。"
 			}
-		}
+		},
+		"meta_title": "Teo Wen Long：马来西亚前端工程师与网站开发者",
+		"meta_description": "Teo Wen Long，马来西亚高级前端工程师。在 YTL AI Labs 打造 AI 产品，也为本地企业开发预约、房产与库存管理系统。"
 	},
 	"stats": {
 		"badge": "我的成就",
@@ -65,17 +67,21 @@
 		"freelance": "自由职业 · twlworks",
 		"opensource": "开源",
 		"private": "未公开",
-		"filter": "筛选项目"
+		"filter": "筛选项目",
+		"meta_title": "React 与 Next.js 项目：AI、Web 与移动端",
+		"meta_description": "{count} 个项目：AI 助手与语音代理、泰拳馆预约系统、房产与卡牌评级平台，以及开源 React 与 CLI 工具。"
 	},
 	"about": {
 		"title": "关于",
 		"lede": "七年横跨新闻媒体、AI 产品与移动应用 —— 以前端为主，需要时也做全栈。",
 		"title_career": "工作经历",
-		"title_education": "教育背景"
+		"title_education": "教育背景",
+		"meta_title": "经历：AI 产品、新闻媒体与移动应用",
+		"meta_description": "七年前端经验：在 Astro 负责月活 200 万+ 的新闻网站，在 YTL AI Labs 与 Revolab 打造 AI 产品，并开发上架 Google Play 的 Android 应用。"
 	},
 	"contact": {
 		"title": "聊一聊",
-		"lede": "在招前端或全栈工程师？发邮件最快 —— 我会在一两天内回复。",
+		"lede": "在招前端工程师，或需要为企业开发 Web 应用？发邮件最快，我会在一两天内回复。",
 		"email_label": "邮箱",
 		"copy": "复制",
 		"copied": "已复制",
@@ -95,7 +101,9 @@
 		"message_placeholder": "简单介绍一下职位或项目……",
 		"sent_success_title": "邮件应用已打开",
 		"sent_success_desc": "内容已预先填好 —— 在邮件应用里点击发送即可。",
-		"send_another": "再写一封"
+		"send_another": "再写一封",
+		"meta_title": "联系：职位或项目合作",
+		"meta_description": "在招高级前端工程师，或需要为企业开发 Web 应用？发邮件给 Teo Wen Long，一两天内回复。"
 	},
 	"blog": {
 		"title": "文章",
@@ -104,16 +112,19 @@
 		"medium": "Medium 上的文章",
 		"empty": "暂无文章。",
 		"back": "全部文章",
-		"share": "分享"
+		"share": "分享",
+		"meta_title": "关于 React、Next.js 与 Go 的文章",
+		"meta_description": "来自真实项目的 React、Next.js、Go 与 React Native 实践笔记：类型安全 API、无限滚动、移动端界面等。",
+		"updated": "更新于 {date}"
 	},
 	"notFound": {
 		"description": "抱歉！您正在寻找的页面不存在或已被移动。",
 		"back_home": "返回首页"
 	},
 	"rail": {
-		"role": "软件工程师",
-		"tagline": "我帮助企业完成数字化转型，打造他们赖以运转的 Web、移动端与 AI 产品。",
-		"status": "开放新机会",
+		"role": "高级前端工程师",
+		"tagline": "现居马来西亚。在 YTL AI Labs 打造 AI 产品，也为本地企业开发预约、房产与库存管理系统。",
+		"status": "欢迎职位机会与外包项目",
 		"resume": "简历",
 		"email": "发邮件给我",
 		"nav": "站点"

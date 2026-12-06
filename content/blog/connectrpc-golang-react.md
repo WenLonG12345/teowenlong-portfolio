@@ -1,10 +1,13 @@
 ---
 title: "Building Type-Safe APIs with ConnectRPC: Go Backend + React Frontend"
 date: "2025-03-27"
+updated: "2026-12-06"
 description: "A practical guide to using ConnectRPC to build fully type-safe APIs with a Golang backend and React frontend — covering protobuf definitions, code generation, and React Query hooks."
 tags: ["Golang", "React", "ConnectRPC", "TypeScript", "Protobuf"]
 coverImage: "../../src/assets/images/connectrpc-golang-react.png"
 ---
+
+ConnectRPC is an RPC framework from Buf that turns one `.proto` file into a typed Go server and a typed TypeScript client. Unlike plain gRPC, browsers can call it directly over HTTP with JSON, so a React app gets end-to-end type safety without an Envoy proxy or hand-written fetch wrappers.
 
 ## Table of Contents
 
@@ -18,6 +21,7 @@ coverImage: "../../src/assets/images/connectrpc-golang-react.png"
 - [Step 4: React Frontend](#step-4-react-frontend)
 - [Bonus: Protobuf Timestamp Conversion](#bonus-protobuf-timestamp-conversion)
 - [Error Handling](#error-handling)
+- [FAQ](#faq)
 - [Conclusion](#conclusion)
 
 ---
@@ -729,6 +733,30 @@ try {
     }
 }
 ```
+
+---
+
+## FAQ
+
+### What is ConnectRPC?
+
+ConnectRPC is a set of libraries from Buf for building APIs from Protocol Buffer schemas. A server speaks three protocols at once (Connect, gRPC and gRPC-Web) over HTTP/1.1 or HTTP/2, with JSON or binary payloads, so browsers, `curl` and existing gRPC clients can all call it.
+
+### How is ConnectRPC different from gRPC?
+
+Browsers can't call plain gRPC directly; you need a proxy such as Envoy. ConnectRPC handlers accept ordinary HTTP POST (and GET for side-effect-free methods) with JSON bodies, so a React app calls them with `fetch`. They stay wire-compatible with gRPC clients.
+
+### ConnectRPC or tRPC?
+
+tRPC shares TypeScript types, so the server must be TypeScript too. ConnectRPC shares a `.proto` schema, so the server can be Go (or any language Buf generates for) while the React client stays fully typed. Pick tRPC for a TypeScript-only stack and ConnectRPC when the backend is Go.
+
+### How do I make a ConnectRPC call cacheable?
+
+Mark the method `option idempotency_level = NO_SIDE_EFFECTS;` in the `.proto`. Connect clients then send it as an HTTP GET, which browsers and CDNs can cache. See [Understanding idempotency_level](#understanding-idempotency_level) above.
+
+### Does ConnectRPC work with React Query?
+
+Yes. `protoc-gen-connect-query` generates TanStack Query hooks from the same `.proto`, and `@connectrpc/connect-query` supplies the runtime, so queries and mutations are typed from the schema. Step 4 above walks through it.
 
 ---
 

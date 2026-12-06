@@ -30,7 +30,7 @@ export const siteCard = () => (
 							color: og.amberStrong,
 						}}
 					>
-						Software Engineer
+						Senior Frontend Engineer
 					</div>
 					<div
 						style={{
@@ -42,8 +42,8 @@ export const siteCard = () => (
 							color: og.muted,
 						}}
 					>
-						I help businesses through digital transformation, building the web,
-						mobile and AI products they run on.
+						AI products at YTL AI Labs. Booking, property and inventory systems
+						for local businesses.
 					</div>
 				</div>
 				<OgByline right="Malaysia" />

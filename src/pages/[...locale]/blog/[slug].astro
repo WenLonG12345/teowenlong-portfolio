@@ -28,6 +28,7 @@ const t = getT(locale);
 const path = `/blog/${post.id}`;
 const ogImage = `/og/blog/${post.id}.png`;
 const published = post.data.date.toISOString();
+const updated = post.data.updated;
 ---
 
 {/* posts are written once, in English: /zh/blog/* serves the same text, so both canonicalise to the English URL */}
@@ -48,12 +49,14 @@ const published = post.data.date.toISOString();
 			headline: post.data.title,
 			description: post.data.description,
 			datePublished: published,
+			dateModified: (updated ?? post.data.date).toISOString(),
 			url: `${METADATA.url}${path}`,
 			mainEntityOfPage: `${METADATA.url}${path}`,
 			image: `${METADATA.url}${ogImage}`,
 			keywords: post.data.tags.join(", "),
 			inLanguage: "en",
 			author: { "@id": PERSON["@id"], name: PERSON.name, url: PERSON.url },
+			publisher: { "@id": PERSON["@id"], name: PERSON.name, url: PERSON.url },
 		})}
 	/>
 	<div aria-hidden="true" class="reading-progress fixed inset-x-0 top-0 z-50 h-0.5 bg-primary"></div>
@@ -67,7 +70,10 @@ const published = post.data.date.toISOString();
 		</a>
 
 		<header class="flex flex-col gap-4 mb-10">
-			<span class={tileLabel}>{longDate(post.data.date)}</span>
+			<span class={tileLabel}>
+				{longDate(post.data.date)}
+				{updated && ` · ${t("blog.updated", { date: longDate(updated) })}`}
+			</span>
 			<h1 class="text-4xl font-bold leading-tight tracking-tight font-display md:text-5xl">
 				{post.data.title}
 			</h1>

@@ -2,10 +2,8 @@ import type { NavItemProps } from "./types";
 
 export const METADATA = {
 	name: "Teo Wen Long",
-	title: "Teo Wen Long — Software Engineer in Malaysia",
+	// home title/description are localized: home.meta_* in messages/
 	titleTemplate: "%s | Teo Wen Long",
-	description:
-		"Software Engineer helping businesses through digital transformation. I design and deliver the web, mobile and AI products they run on.",
 	// one place to change when a custom domain is attached; no trailing slash
 	url: "https://teowenlong.vercel.app",
 };
@@ -96,9 +94,9 @@ export const PROJECT_LIST: {
 			tagline_zh: "会说马来西亚话的 AI 助手",
 			imageUrl: "/images/ilmuchat.jpg",
 			summary:
-				"Malaysia's First AI Assistant that Speaks Malaysian, Think Lokal. Available with text, voice and visual.",
+				"Web app for ILMUChat, YTL AI Labs' AI assistant built for how Malaysians talk, with text, voice and image input and streaming LLM responses",
 			summary_zh:
-				"马来西亚首个会说马来西亚式语言的 AI 助手，懂本地，更懂你。支持文字、语音与视觉互动。",
+				"ILMUChat 的 Web 应用。ILMUChat 是 YTL AI Labs 为马来西亚人的说话方式打造的 AI 助手，支持文字、语音与图片输入，以及 LLM 流式响应。",
 			link: "https://ilmu.ai",
 			tech: ["NextJS", "Typescript", "FastAPI", "AWS"],
 		},
@@ -118,9 +116,9 @@ export const PROJECT_LIST: {
 			name: "Reflect ReVa",
 			imageUrl: "/images/reva.png",
 			summary:
-				"AI voice agent for Arab Bank digital mobile app (Reflect), providing customers with a seamless banking experience through natural language interactions",
+				"AI voice agent inside Arab Bank's Reflect mobile banking app, where customers make banking requests in natural language",
 			summary_zh:
-				"Arab Bank数字移动应用（Reflect）的 AI 语音代理，通过自然语言交互为客户提供无缝的银行体验。",
+				"Arab Bank 移动银行应用 Reflect 内置的 AI 语音代理，客户可以用自然语言提出银行业务请求。",
 			tech: ["React", "NextJS", "Typescript", "Golang", "AWS"],
 		},
 		{
@@ -129,9 +127,9 @@ export const PROJECT_LIST: {
 			tagline_zh: "月活跃用户 200 万+",
 			imageUrl: "/images/astro_vortals.png",
 			summary:
-				"Discover Malaysia's premier news portals, offering comprehensive coverage of diverse topics and boasting over 2 million monthly active users (MAU)",
+				"Front ends for Astro Awani, Gempak and Xuan, Malaysian news portals with over 2 million monthly users. Moving them from React to Next.js lifted Gempak pageviews 89%",
 			summary_zh:
-				"探索马来西亚首屈一指的新闻门户网站，提供涵盖各种主题的全面报道，并拥有超过 200 万月活跃用户 (MAU)。",
+				"Astro Awani、Gempak 与 Xuan 的前端，这些马来西亚新闻门户月活用户超过 200 万。从 React 迁移到 Next.js 后，Gempak 页面浏览量提升 89%。",
 			link: "https://www.astroawani.com/",
 			tech: ["React", "ReactQuery", "SCSS", "AWS", "Redux", "Typescript"],
 		},
@@ -252,9 +250,8 @@ export const PROJECT_LIST: {
 			name: "N1X Space",
 			imageUrl: "/images/n1x-space.png",
 			summary:
-				"Personal portfolio for Nyx Zhu, a talented interior designer, showcasing her impressive projects and design philosophy",
-			summary_zh:
-				"才华横溢的室内设计师 Nyx Zhu 的个人作品集，展示了她令人印象深刻的项目和设计理念。",
+				"Portfolio site for interior designer Nyx Zhu, showing her projects and design approach",
+			summary_zh: "室内设计师 Nyx Zhu 的作品集网站，展示她的项目与设计理念。",
 			link: "https://n1x.space/",
 			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC"],
 		},

@@ -3,7 +3,7 @@ import "@/styles/global.css";
 import { Font } from "astro:assets";
 import Rail from "@/components/Rail.astro";
 import { METADATA } from "@/constants";
-import { LOCALES, localePath, toLocale } from "@/i18n";
+import { getT, LOCALES, localePath, toLocale } from "@/i18n";
 import { abs, OG_IMAGE } from "@/utils/seo";
 
 interface Props {
@@ -31,10 +31,11 @@ const {
 } = Astro.props;
 
 const locale = toLocale(Astro.currentLocale);
+const homeTitle = getT(locale)("home.meta_title");
 const fullTitle = title
 	? METADATA.titleTemplate.replace("%s", title)
-	: METADATA.title;
-const ogTitle = title ?? METADATA.title;
+	: homeTitle;
+const ogTitle = title ?? homeTitle;
 const url = abs(canonical ?? localePath(locale, path));
 ---
 

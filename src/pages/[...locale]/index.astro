@@ -15,7 +15,7 @@ const t = getT(toLocale(Astro.currentLocale));
 const [latest] = await getPosts();
 ---
 
-<Layout path="/" description={t("rail.tagline")}>
+<Layout path="/" description={t("home.meta_description")}>
 	<script
 		slot="head"
 		type="application/ld+json"

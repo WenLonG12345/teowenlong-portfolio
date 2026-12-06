@@ -22,7 +22,7 @@ export async function GET() {
 	// posts are English-only; the /zh copies canonicalise to these, so they stay out
 	const posts = (await getPosts()).map(
 		(post) =>
-			`<url><loc>${abs(`/blog/${post.id}`)}</loc><lastmod>${post.data.date.toISOString()}</lastmod></url>`,
+			`<url><loc>${abs(`/blog/${post.id}`)}</loc><lastmod>${(post.data.updated ?? post.data.date).toISOString()}</lastmod></url>`,
 	);
 
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>

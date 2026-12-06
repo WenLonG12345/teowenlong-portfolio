@@ -25,7 +25,11 @@ const FILTERS = [
 ];
 ---
 
-<Layout path="/projects" title={t("project.title")} description={t("project.lede")}>
+<Layout
+	path="/projects"
+	title={t("project.meta_title")}
+	description={t("project.meta_description", { count: ALL.length })}
+>
 	<div class="projects flex flex-col gap-8">
 		<header class="flex flex-col gap-3">
 			<h1 class="text-4xl font-bold tracking-tight font-display md:text-5xl">

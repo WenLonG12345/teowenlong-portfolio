@@ -12,7 +12,7 @@
 		"projects": "Projects",
 		"all_projects": "All {count} projects",
 		"all_writing": "All writing",
-		"contact_cta": "Let's talk about the role",
+		"contact_cta": "Talk to me about a role or a project",
 		"range": "Range",
 		"layers": {
 			"interface": "Interface",
@@ -40,7 +40,9 @@
 				"title": "Mobile apps",
 				"body": "Android and iOS apps on Google Play and the App Store."
 			}
-		}
+		},
+		"meta_title": "Teo Wen Long: Frontend Engineer & Web Developer in Malaysia",
+		"meta_description": "Teo Wen Long, senior frontend engineer in Malaysia. Builds AI products at YTL AI Labs, plus booking, property and inventory systems for local businesses."
 	},
 	"stats": {
 		"badge": "My Impact",
@@ -65,17 +67,21 @@
 		"freelance": "Freelance · twlworks",
 		"opensource": "Open source",
 		"private": "Private",
-		"filter": "Filter projects"
+		"filter": "Filter projects",
+		"meta_title": "React & Next.js Projects: AI, Web and Mobile",
+		"meta_description": "{count} projects: AI assistants and voice agents, a Muay Thai gym booking system, property and card-grading platforms, and open-source React and CLI tools."
 	},
 	"about": {
 		"title": "About",
 		"lede": "Seven years across news media, AI products and mobile — frontend first, full-stack when it helps.",
 		"title_career": "Experience",
-		"title_education": "Education"
+		"title_education": "Education",
+		"meta_title": "Experience: AI Products, News Media and Mobile",
+		"meta_description": "Seven years building front ends: news sites with 2M+ monthly users at Astro, AI products at YTL AI Labs and Revolab, and Android apps on Google Play."
 	},
 	"contact": {
 		"title": "Let's talk",
-		"lede": "Hiring for a frontend or full-stack role? Email is fastest — I reply within a day or two.",
+		"lede": "Hiring for a frontend role, or need a web app built for your business? Email is fastest. I reply within a day or two.",
 		"email_label": "Email",
 		"copy": "Copy",
 		"copied": "Copied",
@@ -95,7 +101,9 @@
 		"message_placeholder": "A few lines about the role or project…",
 		"sent_success_title": "Your email app is open",
 		"sent_success_desc": "The message is pre-filled — hit send there to reach me.",
-		"send_another": "Write another"
+		"send_another": "Write another",
+		"meta_title": "Contact: Hire Me for a Role or Project",
+		"meta_description": "Hiring a senior frontend engineer, or need a web app built for your business in Malaysia? Email Teo Wen Long. Replies within a day or two."
 	},
 	"blog": {
 		"title": "Writing",
@@ -104,16 +112,19 @@
 		"medium": "On Medium",
 		"empty": "No posts yet.",
 		"back": "All writing",
-		"share": "Share"
+		"share": "Share",
+		"meta_title": "Writing on React, Next.js and Go",
+		"meta_description": "Practical notes on React, Next.js, Go and React Native from production work: type-safe APIs, infinite scroll, mobile UI and more.",
+		"updated": "Updated {date}"
 	},
 	"notFound": {
 		"description": "Oops! The page you're looking for doesn't exist or has been moved.",
 		"back_home": "Back to Home"
 	},
 	"rail": {
-		"role": "Software Engineer",
-		"tagline": "I help businesses through digital transformation, building the web, mobile and AI products they run on.",
-		"status": "Open to new roles",
+		"role": "Senior Frontend Engineer",
+		"tagline": "Based in Malaysia. I build AI products at YTL AI Labs, and booking, property and inventory systems for local businesses.",
+		"status": "Open to roles and freelance projects",
 		"resume": "Résumé",
 		"email": "Email me",
 		"nav": "Site"
