@@ -42,7 +42,7 @@
 			}
 		},
 		"meta_title": "Teo Wen Long: Senior Software Engineer in Malaysia",
-		"meta_description": "Teo Wen Long, senior software engineer in Malaysia. Builds AI products at YTL AI Labs, plus booking, property and inventory systems for local businesses."
+		"meta_description": "Teo Wen Long, senior software engineer in Malaysia. Helps local businesses go digital with booking, property and inventory systems that replace spreadsheets and WhatsApp."
 	},
 	"stats": {
 		"badge": "My Impact",
@@ -69,7 +69,7 @@
 		"private": "Private",
 		"filter": "Filter projects",
 		"meta_title": "React & Next.js Projects: AI, Web and Mobile",
-		"meta_description": "{count} projects: AI assistants and voice agents, a Muay Thai gym booking system, property and card-grading platforms, and open-source React and CLI tools."
+		"meta_description": "{count} projects: AI assistants and voice agents, a Muay Thai gym booking system, a chauffeur dispatch system, property and card-grading platforms, and open-source React and CLI tools."
 	},
 	"about": {
 		"title": "About",
@@ -123,7 +123,7 @@
 	},
 	"rail": {
 		"role": "Senior Software Engineer",
-		"tagline": "Based in Malaysia. I build AI products at YTL AI Labs, and booking, property and inventory systems for local businesses.",
+		"tagline": "Based in Malaysia. I help local businesses go digital with booking, property and inventory systems, and build AI chat apps.",
 		"status": "Open to roles and freelance projects",
 		"resume": "Résumé",
 		"email": "Email me",

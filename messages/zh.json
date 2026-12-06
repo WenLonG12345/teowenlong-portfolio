@@ -42,7 +42,7 @@
 			}
 		},
 		"meta_title": "Teo Wen Long：马来西亚高级软件工程师",
-		"meta_description": "Teo Wen Long，马来西亚高级软件工程师。在 YTL AI Labs 打造 AI 产品，也为本地企业开发预约、房产与库存管理系统。"
+		"meta_description": "Teo Wen Long，马来西亚高级软件工程师。帮助本地企业数字化转型，用预约、房产与库存管理系统取代 Excel 和 WhatsApp。"
 	},
 	"stats": {
 		"badge": "我的成就",
@@ -69,7 +69,7 @@
 		"private": "未公开",
 		"filter": "筛选项目",
 		"meta_title": "React 与 Next.js 项目：AI、Web 与移动端",
-		"meta_description": "{count} 个项目：AI 助手与语音代理、泰拳馆预约系统、房产与卡牌评级平台，以及开源 React 与 CLI 工具。"
+		"meta_description": "{count} 个项目：AI 助手与语音代理、泰拳馆预约系统、包车派车系统、房产与卡牌评级平台，以及开源 React 与 CLI 工具。"
 	},
 	"about": {
 		"title": "关于",
@@ -123,7 +123,7 @@
 	},
 	"rail": {
 		"role": "高级软件工程师",
-		"tagline": "现居马来西亚。在 YTL AI Labs 打造 AI 产品，也为本地企业开发预约、房产与库存管理系统。",
+		"tagline": "现居马来西亚。帮助本地企业数字化，打造预约、房产与库存管理系统，也开发 AI 聊天应用。",
 		"status": "欢迎职位机会与外包项目",
 		"resume": "简历",
 		"email": "发邮件给我",

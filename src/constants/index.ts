@@ -187,6 +187,23 @@ export const PROJECT_LIST: {
 			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
 		},
 		{
+			name: "Cheng Yo Garage",
+			imageUrl: "/images/chengyo-garage.webp",
+			summary:
+				"Dispatch platform and bilingual website for Cheng Yo Garage, a Toyota Alphard chauffeur service in Kuala Lumpur: admin dispatch calendar, mobile driver app, fleet renewals, finance and reports, and an EN/中文 booking site with its own CMS",
+			summary_zh:
+				"为吉隆坡 Toyota Alphard 包车服务 Cheng Yo Garage 打造的派车平台与双语网站：后台派车日历、司机手机 App、车队续期提醒、财务与报表，以及自带 CMS 的中英文预约网站。",
+			link: "https://beta.chengyogarage.com",
+			tech: [
+				"NextJS",
+				"TailwindCSS",
+				"Typescript",
+				"TRPC",
+				"Drizzle",
+				"PostgreSQL",
+			],
+		},
+		{
 			name: "Regal Global",
 			tagline: "Property and tenancy platform",
 			tagline_zh: "房产与租赁管理平台",
@@ -197,6 +214,23 @@ export const PROJECT_LIST: {
 				"房产房源与租赁管理平台，让租客、房东、经纪与管理员在同一个系统里处理房源、申请、文件与审批。",
 			link: "https://beta.regalglobal.com.my",
 			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
+		},
+		{
+			name: "Regal ERP",
+			imageUrl: "/images/regal-erp.webp",
+			summary:
+				"Back-office ERP for Regal Global's real estate team: sales records, commission calculated across the agent ladder and upline overrides, claims and payout requests, with each agent and leader seeing only their own and their team's numbers",
+			summary_zh:
+				"为 Regal Global 房地产团队打造的后台 ERP：成交记录、按经纪晋升阶梯与上线分成计算的佣金、报销与佣金领取申请；每位经纪与领袖只看到自己及团队的数据。",
+			link: "https://erp.regalglobal.com.my",
+			tech: [
+				"NextJS",
+				"TailwindCSS",
+				"Typescript",
+				"oRPC",
+				"Drizzle",
+				"PostgreSQL",
+			],
 		},
 		{
 			name: "TCGKL",
@@ -244,7 +278,7 @@ export const PROJECT_LIST: {
 				"Inventory management system for HaiKahLang, a local F&B business in Malaysia, built with React and Golang",
 			summary_zh:
 				"HaiKahLang 的库存管理系统，马来西亚本地餐饮企业，使用 React 和 Golang 构建。",
-			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC"],
+			tech: ["React", "Golang"],
 		},
 		{
 			name: "N1X Space",
