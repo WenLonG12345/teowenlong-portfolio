@@ -1,0 +1,438 @@
+/** biome-ignore-all lint/style/noDescendingSpecificity: ul and ol */
+/** biome-ignore-all lint/complexity/noImportantStyles: Shiki colours are inline styles, only !important beats them */
+/* Hallmark · genre: modern-minimal · macrostructure: Feature Stack + Bento tiles · design-system: design.md · designed-as-app
+ * theme: custom (vibe: "warm workshop, amber signal, engineer's notebook")
+ * paper hsl(36 38% 93%) · fill amber hsl(30 85% 55%) · text amber hsl(26 69% 38%) · Bricolage Grotesque + Manrope + JetBrains Mono
+ * axes: light / grotesk-sans / warm
+ */
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@theme inline {
+	--font-sans: var(--font-manrope);
+	--font-display: var(--font-bricolage);
+	--font-mono: var(--font-jetbrains);
+	--color-primary-strong: hsl(var(--primary-strong));
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--color-border: hsl(var(--border));
+	--color-input: hsl(var(--input));
+	--color-ring: hsl(var(--ring));
+	--color-background: hsl(var(--background));
+	--color-foreground: hsl(var(--foreground));
+	--color-primary: hsl(var(--primary));
+	--color-primary-foreground: hsl(var(--primary-foreground));
+	--color-secondary: hsl(var(--secondary));
+	--color-secondary-foreground: hsl(var(--secondary-foreground));
+	--color-destructive: hsl(var(--destructive));
+	--color-destructive-foreground: hsl(var(--destructive-foreground));
+	--color-muted: hsl(var(--muted));
+	--color-muted-foreground: hsl(var(--muted-foreground));
+	--color-accent: hsl(var(--accent));
+	--color-accent-foreground: hsl(var(--accent-foreground));
+	--color-popover: hsl(var(--popover));
+	--color-popover-foreground: hsl(var(--popover-foreground));
+	--color-card: hsl(var(--card));
+	--color-card-foreground: hsl(var(--card-foreground));
+
+	--radius-xl: calc(var(--radius) + 4px);
+	--radius-lg: var(--radius);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-sm: calc(var(--radius) - 4px);
+
+	--animate-rise: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+}
+
+html,
+body {
+	overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+/* *=========== Default theme =========== */
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+		/* twlworks amber on warm paper; --primary-strong is the AA-safe amber for small text */
+		--background: 36 38% 93%;
+		--foreground: 30 8% 10%;
+		--card: 0 0% 100%;
+		--card-foreground: 30 8% 10%;
+		--popover: 0 0% 100%;
+		--popover-foreground: 30 8% 10%;
+		/* fills only: bright enough to read as amber, not brown, on the cream paper (dark ink on it ≈ 7.6:1) */
+		--primary: 30 85% 55%;
+		--primary-foreground: 30 60% 8%;
+		--primary-strong: 26 69% 38%;
+		--secondary: 36 30% 92%;
+		--secondary-foreground: 30 8% 10%;
+		--muted: 36 30% 92%;
+		--muted-foreground: 24 8% 34%;
+		--accent: 36 30% 92%;
+		--accent-foreground: 30 8% 10%;
+		--destructive: 0 72% 45%;
+		--destructive-foreground: 0 0% 98%;
+		--border: 38 21% 86%;
+		--input: 38 21% 80%;
+		/* the fill amber is too light for a 3:1 focus ring on paper; keep the deeper one */
+		--ring: 27 63% 47%;
+		--radius: 0.75rem;
+		--chart-1: 12 76% 61%;
+		--chart-2: 173 58% 39%;
+		--chart-3: 197 37% 24%;
+		--chart-4: 43 74% 66%;
+		--chart-5: 27 87% 67%;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--background: 30 7% 6%;
+			--foreground: 40 32% 93%;
+			--card: 30 8% 10%;
+			--card-foreground: 40 32% 93%;
+			--popover: 30 8% 10%;
+			--popover-foreground: 40 32% 93%;
+			--primary: 28 72% 55%;
+			--primary-foreground: 30 60% 8%;
+			--primary-strong: 28 80% 66%;
+			--secondary: 30 8% 15%;
+			--secondary-foreground: 40 32% 93%;
+			--muted: 30 8% 15%;
+			--muted-foreground: 27 7% 62%;
+			--accent: 30 8% 15%;
+			--accent-foreground: 40 32% 93%;
+			--destructive: 0 62.8% 45%;
+			--destructive-foreground: 0 85.7% 97.3%;
+			--border: 30 8% 18%;
+			--input: 30 8% 24%;
+			--ring: 28 72% 55%;
+			--chart-1: 220 70% 50%;
+			--chart-2: 160 60% 45%;
+			--chart-3: 30 80% 55%;
+			--chart-4: 280 65% 60%;
+			--chart-5: 340 75% 55%;
+		}
+	}
+}
+
+.shadow-light {
+	box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.085);
+}
+
+/* =========== Syntax Highlighting (Shiki: github-light / github-dark) =========== */
+
+.prose pre.astro-code {
+	background-color: hsl(var(--secondary)) !important;
+}
+@media (prefers-color-scheme: dark) {
+	.astro-code span {
+		color: var(--shiki-dark) !important;
+		font-style: var(--shiki-dark-font-style) !important;
+		font-weight: var(--shiki-dark-font-weight) !important;
+	}
+}
+
+/* =========== Blog Prose Styles =========== */
+
+/* Offset anchor scroll so heading doesn't hide under sticky navbar */
+.prose [id] {
+	scroll-margin-top: 6rem;
+}
+.prose {
+	color: hsl(var(--foreground));
+	line-height: 1.75;
+	max-width: none;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+	font-weight: 700;
+	color: hsl(var(--foreground));
+	margin-top: 2rem;
+	margin-bottom: 0.75rem;
+	line-height: 1.3;
+}
+
+.prose h1 {
+	font-size: 1.875rem;
+}
+.prose h2 {
+	font-size: 1.5rem;
+}
+.prose h3 {
+	font-size: 1.25rem;
+}
+.prose h4 {
+	font-size: 1.125rem;
+}
+
+.prose p {
+	margin-bottom: 1.25rem;
+	color: hsl(var(--muted-foreground));
+}
+
+.prose a {
+	color: hsl(var(--primary));
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	transition: opacity 0.15s;
+}
+
+.prose a:hover {
+	opacity: 0.75;
+}
+
+.prose strong {
+	font-weight: 700;
+	color: hsl(var(--foreground));
+}
+
+.prose em {
+	font-style: italic;
+}
+
+.prose code {
+	background: hsl(var(--secondary));
+	color: hsl(var(--foreground));
+	border-radius: 0.25rem;
+	padding: 0.125rem 0.375rem;
+	font-size: 0.875em;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.prose pre {
+	background: hsl(var(--secondary));
+	border-radius: var(--radius);
+	padding: 1.25rem 1.5rem;
+	overflow-x: auto;
+	margin-bottom: 1.25rem;
+	border: 1px solid hsl(var(--border));
+}
+
+.prose pre code {
+	background: transparent;
+	padding: 0;
+	font-size: 0.875rem;
+	color: hsl(var(--foreground));
+}
+
+.prose ul {
+	list-style-type: disc;
+	padding-left: 1.5rem;
+	margin-bottom: 1.25rem;
+}
+
+.prose ol {
+	list-style-type: decimal;
+	padding-left: 1.5rem;
+	margin-bottom: 1.25rem;
+}
+
+.prose li {
+	margin-bottom: 0.375rem;
+	color: hsl(var(--muted-foreground));
+}
+
+.prose li::marker {
+	color: hsl(var(--primary));
+}
+
+.prose blockquote {
+	border-left: 3px solid hsl(var(--primary));
+	padding-left: 1rem;
+	color: hsl(var(--muted-foreground));
+	font-style: italic;
+	margin: 1.5rem 0;
+}
+
+.prose img {
+	max-width: 100%;
+	border-radius: var(--radius);
+	margin: 1.5rem 0;
+}
+
+.prose hr {
+	border: none;
+	border-top: 1px solid hsl(var(--border));
+	margin: 2rem 0;
+}
+
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 1.25rem;
+	font-size: 0.9rem;
+}
+
+.prose th,
+.prose td {
+	border: 1px solid hsl(var(--border));
+	padding: 0.5rem 0.75rem;
+	text-align: left;
+}
+
+.prose th {
+	background: hsl(var(--secondary));
+	font-weight: 600;
+	color: hsl(var(--foreground));
+}
+
+.shadow-dark {
+	box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.141);
+}
+
+@keyframes rotating {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+.rotating {
+	animation: rotating 2s linear infinite;
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+	body {
+		@apply bg-background text-foreground;
+		font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+	}
+
+	/* only article bodies get bullets; UI lists stay unstyled (preflight) */
+	.prose ul,
+	.prose ol {
+		list-style: revert;
+	}
+}
+
+/* =========== Motion (CSS only) ===========
+ * Longhands on purpose: the minifier folds animation-timeline into the `animation`
+ * shorthand, which browsers reject.
+ * Was motion/react. All of it is progressive: browsers without support show the
+ * final state. Scroll-linked pieces follow the finger, so they stay on under
+ * reduced motion; entrances switch off. */
+
+/* page to page: native cross-document view transitions (Chromium 126+, Safari 18.2+) */
+@view-transition {
+	navigation: auto;
+}
+
+/* the active nav pill glides between rows across page loads (was layoutId) */
+.rail-active {
+	view-transition-name: rail-active;
+}
+::view-transition-group(rail-active) {
+	animation-duration: 0.4s;
+	animation-timing-function: var(--ease-out);
+}
+
+@keyframes cascade-in {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes grow-x {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+@keyframes bar-in {
+	from {
+		transform: translateY(-130%);
+		visibility: hidden;
+	}
+	to {
+		transform: none;
+		visibility: visible;
+	}
+}
+
+/* bento sections: each item fades up as it scrolls into view (was whileInView) */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.cascade > * {
+			animation-name: cascade-in;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 70%;
+		}
+	}
+}
+
+/* thin amber bar tracking how far the article has been read */
+.reading-progress {
+	display: none;
+}
+@supports (animation-timeline: scroll()) {
+	.reading-progress {
+		display: block;
+		transform-origin: left;
+		animation-name: grow-x;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+		animation-timeline: scroll(root);
+	}
+}
+
+/* below lg: compact top bar slides in once the identity tile has scrolled away
+ * (was an IntersectionObserver). Without scroll timelines it simply never shows. */
+.compact-bar {
+	display: none;
+}
+@supports (animation-timeline: scroll()) {
+	@media (width < 64rem) {
+		.compact-bar {
+			display: flex;
+			animation-name: bar-in;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: scroll(root);
+			animation-range: 160px 240px;
+		}
+	}
+	@media (width < 64rem) and (prefers-reduced-motion: reduce) {
+		.compact-bar {
+			animation-timing-function: steps(1, end);
+		}
+	}
+}

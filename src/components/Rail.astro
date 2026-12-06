@@ -1,0 +1,249 @@
+---
+/* Hallmark · component: rail (tile stack) · genre: modern-minimal · design-system: amber custom
+ * states: nav row default · hover · focus-visible · active(page) ; icon links default · hover · focus-visible
+ */
+import { ArrowRight, ArrowUpRight } from "@lucide/astro";
+import BrandIcon from "@/components/BrandIcon.astro";
+import { BRAND_ICONS } from "@/components/brand-icons";
+import Img from "@/components/Img.astro";
+import LanguageLink from "@/components/LanguageLink.astro";
+import { arrowOut, focusRing, tile } from "@/components/tile";
+import { NAV_ITEM_LIST, PROJECT_LIST, SITE_CONFIG } from "@/constants";
+import { getT, localePath, stripLocale, toLocale } from "@/i18n";
+import { cn } from "@/utils/cn";
+
+const locale = toLocale(Astro.currentLocale);
+const t = getT(locale);
+const pathname = stripLocale(Astro.url.pathname);
+const isHome = pathname === "/";
+const Name = isHome ? "h1" : "p";
+const home = localePath(locale, "/");
+
+const PROFILES = SITE_CONFIG.footer.accounts.filter((a) => BRAND_ICONS[a.name]);
+// only counts we know statically
+const COUNTS: Record<string, number> = {
+	"/projects": Object.values(PROJECT_LIST).flat().length,
+};
+---
+
+{/* below lg: compact top bar, slides in once the identity tile has scrolled away (CSS scroll timeline) */}
+<div
+	class={cn(
+		tile,
+		"compact-bar fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-40 items-center gap-3 py-1.5 pr-1.5 pl-2 shadow-lg backdrop-blur-md bg-card/90",
+	)}
+>
+	<a
+		href={home}
+		aria-label="Teo Wen Long — home"
+		class={cn("flex min-w-0 items-center gap-2.5 rounded-xl", focusRing)}
+	>
+		<Img
+			src="/images/profile_picture.png"
+			width={32}
+			height={32}
+			alt=""
+			class="object-cover rounded-full ring-1 ring-border size-8 bg-muted"
+		/>
+		<span class="min-w-0">
+			<span class="block text-sm font-bold leading-tight truncate font-display">
+				Teo Wen Long
+			</span>
+			<span class="block text-xs font-medium leading-tight truncate text-primary-strong">
+				{t("rail.role")}
+			</span>
+		</span>
+	</a>
+	<div class="flex items-center gap-0.5 ml-auto shrink-0">
+		<LanguageLink />
+	</div>
+</div>
+
+<header class="flex flex-col gap-3 pt-8 pb-8 lg:sticky lg:top-0 lg:h-dvh lg:w-80 lg:shrink-0 lg:gap-3.5 lg:overflow-y-auto lg:[scrollbar-width:none] lg:pt-20 lg:pb-10">
+	{/* identity */}
+	<div class={cn(tile, "flex flex-col gap-4 p-5 lg:gap-5 lg:p-6")}>
+		<div class="flex items-center gap-4 lg:flex-col lg:items-start">
+			<a
+				href={home}
+				aria-label="Teo Wen Long — home"
+				class={cn("shrink-0 rounded-full", focusRing)}
+			>
+				<Img
+					src="/images/profile_picture.png"
+					width={64}
+					height={64}
+					alt=""
+					priority
+					class="object-cover rounded-full ring-1 ring-border size-12 bg-muted lg:size-16"
+				/>
+			</a>
+			<div class="min-w-0">
+				{/* the name is the page heading on home; subpages own their h1 */}
+				<Name class="text-xl font-bold leading-none tracking-tight font-display lg:text-[2rem]">
+					<a href={home}>Teo Wen Long</a>
+				</Name>
+				<p class="mt-1.5 text-sm font-medium text-primary-strong lg:mt-2 lg:text-base">
+					{t("rail.role")}
+				</p>
+			</div>
+		</div>
+		<p class={cn("text-sm text-muted-foreground", !isHome && "hidden lg:block")}>
+			{t("rail.tagline")}
+		</p>
+		{/* below lg the status tile folds into this line so the first screen isn't all chrome */}
+		{
+			isHome && (
+				<p class="flex flex-wrap items-center text-sm gap-x-4 gap-y-1 lg:hidden">
+					<span class="inline-flex items-center w-full gap-2 font-semibold text-primary-strong">
+						<span class="rounded-full size-2 bg-primary" />
+						{t("rail.status")}
+					</span>
+					<a
+						href={SITE_CONFIG.resume.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class={cn("group py-1 font-semibold rounded", focusRing)}
+					>
+						{t("rail.resume")}
+						<ArrowUpRight aria-hidden="true" class={arrowOut} />
+					</a>
+					<a
+						href={`mailto:${SITE_CONFIG.contact.email}`}
+						class={cn("py-1 font-semibold rounded", focusRing)}
+					>
+						{t("rail.email")}
+					</a>
+				</p>
+			)
+		}
+	</div>
+
+	{/* status + the two actions a recruiter wants. Amber is the signal, not the surface. */}
+	<div class="hidden flex-col gap-4 p-5 border rounded-2xl border-primary/30 bg-primary/8 lg:flex">
+		<p class="flex items-center gap-2.5 text-sm font-semibold text-primary-strong">
+			<span class="relative flex size-2">
+				<span class="absolute inset-0 rounded-full bg-primary/50 animate-ping repeat-[3] motion-reduce:hidden"></span>
+				<span class="relative rounded-full size-2 bg-primary"></span>
+			</span>
+			{t("rail.status")}
+		</p>
+		<div class="grid grid-cols-2 gap-2">
+			<a
+				href={SITE_CONFIG.resume.url}
+				target="_blank"
+				rel="noopener noreferrer"
+				class={cn(
+					"group inline-flex items-center justify-center min-h-11 text-sm font-semibold transition-transform duration-200 rounded-xl bg-foreground text-background hover:-translate-y-0.5 active:translate-y-0 motion-reduce:hover:translate-y-0",
+					focusRing,
+				)}
+			>
+				{t("rail.resume")}
+				<ArrowUpRight aria-hidden="true" class={arrowOut} />
+			</a>
+			<a
+				href={`mailto:${SITE_CONFIG.contact.email}`}
+				class={cn(
+					"inline-flex items-center justify-center text-sm font-semibold transition-colors duration-200 border rounded-xl min-h-11 bg-card border-border hover:border-foreground/40",
+					focusRing,
+				)}
+			>
+				{t("rail.email")}
+			</a>
+		</div>
+	</div>
+
+	{/* nav: the active pill glides between rows via a view transition. Below lg it's a fixed bottom tab bar. */}
+	<nav
+		aria-label={t("rail.nav")}
+		class={cn(
+			tile,
+			"p-1.5 max-lg:fixed max-lg:inset-x-3 max-lg:bottom-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:z-40 max-lg:bg-card/90 max-lg:shadow-lg max-lg:backdrop-blur-md",
+		)}
+	>
+		<ul class="grid grid-cols-5 gap-0.5 list-none lg:flex lg:flex-col">
+			{
+				NAV_ITEM_LIST.map(({ href, label }) => {
+					const active = href === "/" ? isHome : pathname.startsWith(href);
+					const count = COUNTS[href];
+					return (
+						<li class="relative">
+							{active && (
+								<span
+									aria-hidden="true"
+									class="rail-active absolute inset-0 rounded-xl bg-muted"
+								/>
+							)}
+							<a
+								href={localePath(locale, href)}
+								aria-current={active ? "page" : undefined}
+								class={cn(
+									"group relative flex items-center justify-center gap-3 px-1 text-xs font-medium whitespace-nowrap transition-colors duration-200 rounded-xl min-h-10 min-[400px]:text-sm lg:justify-start lg:px-3.5",
+									focusRing,
+									active
+										? "text-foreground"
+										: "text-muted-foreground hover:text-foreground hover:bg-muted/50",
+								)}
+							>
+								<span
+									aria-hidden="true"
+									class={cn(
+										"hidden w-1 h-4 rounded-full transition-colors lg:block",
+										active ? "bg-primary" : "bg-transparent",
+									)}
+								/>
+								{t(label)}
+								{/* count and arrow share one right-aligned slot; the arrow takes over on hover / active */}
+								<span class="hidden ml-auto lg:grid justify-items-end *:[grid-area:1/1]">
+									{count !== undefined && (
+										<span
+											class={cn(
+												"font-mono text-xs tabular-nums text-muted-foreground transition-opacity duration-200",
+												active ? "opacity-0" : "group-hover:opacity-0",
+											)}
+										>
+											{count}
+										</span>
+									)}
+									<span
+										aria-hidden="true"
+										class={cn(
+											"transition-[opacity,transform] duration-200 motion-reduce:transition-none",
+											active
+												? "opacity-100 text-primary-strong"
+												: "opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0",
+										)}
+									>
+										<ArrowRight class="size-4" />
+									</span>
+								</span>
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</nav>
+
+	{/* utility bar: every control is the same 36px square, so the row lines up */}
+	<div class="flex items-center gap-1 lg:mt-auto">
+		{
+			PROFILES.map((p) => (
+				<a
+					href={p.url}
+					target="_blank"
+					rel="me noopener noreferrer"
+					aria-label={p.name}
+					title={p.name}
+					class={cn(
+						"inline-flex items-center justify-center transition-colors duration-200 rounded-lg size-9 text-muted-foreground hover:bg-muted hover:text-foreground",
+						focusRing,
+					)}
+				>
+					<BrandIcon name={p.name} size={17} />
+				</a>
+			))
+		}
+		<span aria-hidden="true" class="w-px h-5 mx-1.5 ml-auto bg-border"></span>
+		<LanguageLink />
+	</div>
+</header>

@@ -1,0 +1,34 @@
+---
+import { Check } from "@lucide/astro";
+import { cn } from "@/utils/cn";
+
+/** Copies `text`; the icon flips to a check and the label to `done` for 2s. Put the idle icon in the default slot. */
+interface Props {
+	text: string;
+	label: string;
+	done: string;
+	class?: string;
+	"aria-label"?: string;
+}
+const { text, label, done, class: className, ...rest } = Astro.props;
+---
+
+<button type="button" data-copy={text} class={cn("group", className)} {...rest}>
+	<span class="contents group-data-copied:hidden"><slot /></span>
+	<Check aria-hidden="true" class="hidden size-[1em] group-data-copied:inline" />
+	<span aria-live="polite">
+		<span class="group-data-copied:hidden">{label}</span>
+		<span class="hidden group-data-copied:inline">{done}</span>
+	</span>
+</button>
+
+<script>
+	// ponytail: one delegated listener for every copy button (~300 B); the only JS on most pages
+	document.addEventListener("click", async (event) => {
+		const button = (event.target as Element).closest<HTMLElement>("[data-copy]");
+		if (!button?.dataset.copy) return;
+		await navigator.clipboard.writeText(button.dataset.copy);
+		button.setAttribute("data-copied", "");
+		setTimeout(() => button.removeAttribute("data-copied"), 2000);
+	});
+</script>

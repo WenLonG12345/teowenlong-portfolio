@@ -1,0 +1,24 @@
+---
+import { tile } from "@/components/tile";
+import { getT } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { cn } from "@/utils/cn";
+
+// one static 404.html for the whole site, so it speaks English
+const t = getT("en");
+---
+
+<Layout path="/404" alternates={false} title="Page not found" description={t("notFound.description")}>
+	<meta slot="head" name="robots" content="noindex" />
+	<div class={cn(tile, "flex flex-col items-start gap-5 p-8 sm:p-10")}>
+		<p class="font-bold leading-none text-8xl font-display text-primary-strong">404</p>
+		<h1 class="text-3xl font-bold font-display">Page not found</h1>
+		<p class="max-w-md text-muted-foreground">{t("notFound.description")}</p>
+		<a
+			href="/"
+			class="inline-flex items-center px-5 text-sm font-semibold rounded-xl min-h-11 bg-primary text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+		>
+			{t("notFound.back_home")}
+		</a>
+	</div>
+</Layout>

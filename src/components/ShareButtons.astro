@@ -1,0 +1,54 @@
+---
+import { Link } from "@lucide/astro";
+import BrandIcon from "@/components/BrandIcon.astro";
+import CopyButton from "@/components/CopyButton.astro";
+import { focusRing } from "@/components/tile";
+import { METADATA } from "@/constants";
+import { cn } from "@/utils/cn";
+
+interface Props {
+	title: string;
+	slug: string;
+}
+const { title, slug } = Astro.props;
+
+const postUrl = `${METADATA.url}/blog/${slug}`;
+const url = encodeURIComponent(postUrl);
+const text = encodeURIComponent(title);
+
+const button = cn(
+	"inline-flex items-center gap-2 h-9 px-3 text-sm font-medium border rounded-md bg-background border-input transition-colors hover:bg-accent hover:text-accent-foreground",
+	focusRing,
+);
+---
+
+<div class="flex flex-wrap items-center gap-2">
+	<span class="text-sm font-medium text-muted-foreground">Share:</span>
+	<a
+		href={`https://x.com/intent/tweet?text=${text}&url=${url}`}
+		target="_blank"
+		rel="noopener noreferrer"
+		aria-label="Share on X (Twitter)"
+		class={button}
+	>
+		<BrandIcon name="X" size={14} />X
+	</a>
+	<a
+		href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}
+		target="_blank"
+		rel="noopener noreferrer"
+		aria-label="Share on LinkedIn"
+		class={cn(button, "text-[#0077B5] border-[#0077B5]/30 hover:bg-[#0077B5]/10 hover:text-[#0077B5]")}
+	>
+		<BrandIcon name="LinkedIn" size={14} />LinkedIn
+	</a>
+	<CopyButton
+		text={postUrl}
+		label="Copy Link"
+		done="Copied!"
+		aria-label="Copy link"
+		class={cn(button, "data-copied:text-green-600 dark:data-copied:text-green-500")}
+	>
+		<Link aria-hidden="true" class="size-3.5" />
+	</CopyButton>
+</div>

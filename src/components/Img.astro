@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import type { HTMLAttributes } from "astro/types";
+import { localImage } from "@/utils/images";
+
+type Props = Omit<HTMLAttributes<"img">, "src" | "width" | "height"> & {
+	src: string;
+	alt: string;
+	/** rendered size in CSS px; local images also get a 2x copy */
+	width?: number;
+	height?: number;
+	/** for images that fill their box: candidate widths + sizes */
+	widths?: number[];
+	sizes?: string;
+	priority?: boolean;
+};
+
+const { src, width, height, widths, sizes, priority, ...rest } = Astro.props;
+const asset = localImage(src);
+---
+
+{
+	asset ? (
+		widths ? (
+			<Image src={asset} widths={widths} sizes={sizes} priority={priority} {...rest} />
+		) : (
+			<Image
+				src={asset}
+				width={width}
+				height={height}
+				densities={[1, 2]}
+				priority={priority}
+				{...rest}
+			/>
+		)
+	) : (
+		<img
+			src={src}
+			width={width}
+			height={height}
+			loading={priority ? "eager" : "lazy"}
+			decoding="async"
+			{...rest}
+		/>
+	)
+}

@@ -1,0 +1,79 @@
+---
+import EntryTile, { type Entry } from "@/components/EntryTile.astro";
+import { cascade } from "@/components/tile";
+import { getT, localeParams, localePath, toLocale } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { getPosts } from "@/utils/blog";
+import { cn } from "@/utils/cn";
+import { shortDate } from "@/utils/date";
+import { getMediumArticles } from "@/utils/medium";
+
+export const getStaticPaths = localeParams;
+
+const locale = toLocale(Astro.currentLocale);
+const t = getT(locale);
+
+const local: Entry[] = (await getPosts()).map((post) => ({
+	href: localePath(locale, `/blog/${post.id}`),
+	external: false,
+	image: post.data.coverImage,
+	date: shortDate(post.data.date),
+	title: post.data.title,
+	description: post.data.description,
+	tags: post.data.tags,
+}));
+// fetched at build time (was react-query in the browser)
+const medium: Entry[] = (await getMediumArticles()).map((a) => ({
+	href: a.url,
+	external: true,
+	image: a.thumbnail,
+	date: a.date,
+	title: a.title,
+	description: a.description,
+	tags: a.categories,
+}));
+---
+
+<Layout path="/blog" title={t("blog.title")} description={t("blog.lede")}>
+	<div class="flex flex-col gap-14">
+		<header class="flex flex-col gap-3">
+			<h1 class="text-4xl font-bold tracking-tight font-display md:text-5xl">
+				{t("blog.title")}
+			</h1>
+			<p class="max-w-[56ch] text-muted-foreground">{t("blog.lede")}</p>
+		</header>
+
+		<section class="flex flex-col gap-4">
+			<h2 class="text-2xl font-bold font-display">{t("blog.tab_label")}</h2>
+			{
+				local.length === 0 ? (
+					<p class="text-muted-foreground">{t("blog.empty")}</p>
+				) : (
+					<div class={cn(cascade, "grid grid-cols-1 gap-3.5 md:grid-cols-2")}>
+						{local.map((entry) => (
+							<div>
+								<EntryTile entry={entry} />
+							</div>
+						))}
+					</div>
+				)
+			}
+		</section>
+
+		{/* Medium feed is empty when MEDIUM_USERNAME is unset: hide the section then */}
+		{
+			medium.length > 0 && (
+				<section class="flex flex-col gap-4">
+					<h2 class="text-2xl font-bold font-display">{t("blog.medium")}</h2>
+					<div class={cn(cascade, "grid grid-cols-1 gap-3.5 md:grid-cols-2")}>
+						{medium.map((entry) => (
+							<div>
+								<EntryTile entry={entry} />
+							</div>
+						))}
+					</div>
+				</section>
+			)
+		}
+	</div>
+</Layout>
