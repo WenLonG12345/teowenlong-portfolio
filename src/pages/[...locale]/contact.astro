@@ -23,8 +23,9 @@ const PROFILES = SITE_CONFIG.footer.accounts.filter((a) =>
 );
 
 const label = "text-sm font-medium leading-none";
+// text-base below sm: iOS Safari zooms the page into any field under 16px on focus
 const control =
-	"flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 user-invalid:border-destructive";
+	"flex w-full rounded-md border border-input bg-background px-3 py-2 text-base sm:text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 user-invalid:border-destructive";
 ---
 
 <Layout path="/contact" title={t("contact.meta_title")} description={t("contact.meta_description")}>
@@ -44,7 +45,8 @@ const control =
 						href={`mailto:${EMAIL}`}
 						class="text-2xl font-bold wrap-anywhere font-display hover:underline underline-offset-4"
 					>
-						{EMAIL}
+						{/* narrow screens: break before the @, not mid-domain */}
+						{EMAIL.split("@")[0]}<wbr />@{EMAIL.split("@")[1]}
 					</a>
 					<CopyButton
 						text={EMAIL}

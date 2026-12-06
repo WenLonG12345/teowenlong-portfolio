@@ -343,12 +343,18 @@ body {
  * final state. Scroll-linked pieces follow the finger, so they stay on under
  * reduced motion; entrances switch off. */
 
-/* page to page: native cross-document view transitions (Chromium 126+, Safari 18.2+).
- * lg+ only: on phones the collapsing browser toolbar resizes the viewport between the
- * old and new snapshots, so the whole page shrinks then snaps back mid-transition. */
-@media (width >= 64rem) {
-	@view-transition {
-		navigation: auto;
+/* page to page: native cross-document view transitions (Chromium 126+, Safari 18.2+) */
+@view-transition {
+	navigation: auto;
+}
+/* below lg only the nav pill glides; the page swaps without animating. On phones the
+ * collapsing browser toolbar resizes the viewport between the old and new snapshots,
+ * so an animated root shrinks then snaps back mid-transition. */
+@media (width < 64rem) {
+	::view-transition-group(root),
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none;
 	}
 }
 
@@ -445,6 +451,30 @@ body {
 	@media (width < 64rem) and (prefers-reduced-motion: reduce) {
 		.compact-bar {
 			animation-timing-function: steps(1, end);
+		}
+	}
+}
+
+/* ...and tucks away while scrolling down, back on the first scroll up (Chrome 144+
+ * scroll-state(scrolled); elsewhere the query never matches and the bar just stays).
+ * `translate`, not `transform`: the scroll animation above owns transform. */
+@supports (container-type: scroll-state) {
+	html {
+		container-type: scroll-state;
+	}
+	@media (width < 64rem) {
+		.compact-bar {
+			transition: translate 0.3s var(--ease-out);
+		}
+		@container scroll-state(scrolled: bottom) {
+			.compact-bar:not(:focus-within) {
+				translate: 0 calc(-100% - 1.5rem);
+			}
+		}
+	}
+	@media (width < 64rem) and (prefers-reduced-motion: reduce) {
+		.compact-bar {
+			transition: none;
 		}
 	}
 }

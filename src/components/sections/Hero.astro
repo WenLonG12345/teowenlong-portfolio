@@ -90,13 +90,13 @@ const BUILD = [
 							{t(`home.build.${key}.title`)}
 						</h3>
 						<p class="text-sm text-muted-foreground">{t(`home.build.${key}.body`)}</p>
-						<p class="flex flex-wrap pt-1 mt-auto text-sm gap-x-3 gap-y-1">
+						<p class="flex flex-wrap mt-auto text-sm gap-x-3">
 							{examples.map((p) => (
 								<a
 									href={p.link}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="font-medium rounded group hover:text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+									class="py-1 font-medium rounded group hover:text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 								>
 									{p.name}
 									<ArrowUpRight aria-hidden="true" class={arrowOut} />

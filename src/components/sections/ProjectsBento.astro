@@ -49,17 +49,20 @@ const zoom =
 				href={lead.link}
 				target="_blank"
 				rel="noopener noreferrer"
-				class={cn(tile, tileLift, "group relative flex items-end h-full min-h-64 overflow-hidden")}
+				class={cn(tile, tileLift, "group relative flex flex-col h-full overflow-hidden sm:flex-row sm:items-end sm:min-h-64")}
 			>
-				<Img
-					src={lead.imageUrl}
-					alt={projectAlt(lead, locale)}
-					widths={[400, 640, 800, 1040]}
-					sizes="(min-width: 768px) 520px, 100vw"
-					class={zoom}
-				/>
-				<OriginBadge category={lead.category} />
-				<div class="relative px-4 py-3 m-3.5 rounded-xl bg-card/95 backdrop-blur-sm">
+				{/* phones: stacked like the small tiles; sm+: full-bleed image under a floating caption */}
+				<div class="relative overflow-hidden aspect-16/10 sm:absolute sm:inset-0 sm:aspect-auto">
+					<Img
+						src={lead.imageUrl}
+						alt={projectAlt(lead, locale)}
+						widths={[400, 640, 800, 1040]}
+						sizes="(min-width: 768px) 520px, 100vw"
+						class={zoom}
+					/>
+					<OriginBadge category={lead.category} />
+				</div>
+				<div class="relative px-4 py-3.5 sm:py-3 sm:m-3.5 sm:rounded-xl sm:bg-card/95 sm:backdrop-blur-sm">
 					<p class="font-semibold">
 						{lead.name}
 						<ArrowUpRight aria-hidden="true" class={arrowOut} />
