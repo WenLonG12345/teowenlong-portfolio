@@ -347,13 +347,15 @@ body {
 @view-transition {
 	navigation: auto;
 }
-/* below lg only the nav pill glides; the page swaps without animating. On phones the
- * collapsing browser toolbar resizes the viewport between the old and new snapshots,
- * so an animated root shrinks then snaps back mid-transition. */
+/* below lg only the nav pill glides. The page itself isn't snapshotted: Safari places
+ * snapshots against the wrong box once the toolbar has collapsed (WebKit 285400), so a
+ * captured page shrinks and the fixed tab bar drifts up off its labels. Uncaptured, the
+ * real page stays on screen and only the pill moves. */
 @media (width < 64rem) {
-	::view-transition-group(root),
-	::view-transition-old(root),
-	::view-transition-new(root) {
+	:root {
+		view-transition-name: none;
+	}
+	::view-transition-group(rail-links) {
 		animation: none;
 	}
 }
