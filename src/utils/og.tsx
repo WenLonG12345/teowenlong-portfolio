@@ -1,8 +1,8 @@
-/* Hallmark · component: social-card · genre: modern-minimal · theme: custom amber (site dark tokens)
- * concept: the card is a miniature of the home page — identity tile, avatar tile, amber status tile
+/* Hallmark · component: social-card · genre: modern-minimal · theme: custom amber (site light tokens)
+ * concept: cream paper, one amber disc holding the avatar (bleeds off the right edge), ink band at the foot
+ * so the card keeps a hard edge in white feeds (LinkedIn, WhatsApp). Few elements, big type: it is seen at ~500px.
  * type: Bricolage Grotesque 700 (display) + Manrope (body), same pairing as the site
- * contrast: ink on card 15.6 · muted on card 6.7 · amber-ink on amber 7.4 — all pass at size
- * pre-emit critique: P5 H5 E4 S5 R5 V4
+ * contrast: ink on paper 15.1 · muted on paper 6.6 · amber-strong on paper 4.9 · paper on ink 15.1
  */
 /** @jsxImportSource react */
 // Build-time only: satori turns this JSX into SVG, resvg into PNG. React never reaches the browser.
@@ -16,17 +16,15 @@ import { METADATA } from "@/constants";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-// Locked tokens: the site's dark theme (globals.css .dark) as hex — satori is stricter than browsers.
+// Locked tokens: the site's light theme (global.css :root) as hex; satori is stricter than browsers.
 const c = {
-	paper: "#100f0e",
-	card: "#1c1a17",
-	rule: "#322e2a",
-	ink: "#f3efe7",
-	muted: "#a59d97",
-	amber: "#df873a",
-	amberStrong: "#eea463",
-	amberInk: "#211408",
-	disc: "#f3efe7",
+	paper: "#f4efe6",
+	ink: "#1c1a17",
+	muted: "#5e5550",
+	rule: "#e3ddd4",
+	amber: "#ee8c2b",
+	amberStrong: "#a4581e",
+	onInk: "#a59d97",
 };
 
 // Static per-weight TTFs: satori renders a variable font at one weight only.
@@ -47,121 +45,115 @@ export const OG_FONTS = [
 const avatar = readFileSync(join(process.cwd(), "src/assets/og-avatar.jpg"));
 const AVATAR_SRC = `data:image/jpeg;base64,${avatar.toString("base64")}`;
 
-const tileStyle = {
-	display: "flex",
-	background: c.card,
-	border: `2px solid ${c.rule}`,
-	borderRadius: 32,
-} as const;
+const BAND = 92;
+const PAD = 72;
 
-/** Bento frame shared by every OG image: `main` fills the big tile, `amber` the status tile. */
+// disc: amber circle anchored off the right edge; avatar centred in its visible part
+const DISC = {
+	large: { size: 560, right: -160, top: -60, avatar: 280 },
+	small: { size: 400, right: -120, top: -130, avatar: 168 },
+};
+
+/**
+ * Frame shared by every OG image. `children` fill the paper area left of the disc,
+ * `band` the ink strip at the foot (left: domain, right: whatever the card passes).
+ */
 export const OgCard = ({
-	main,
-	amber,
+	children,
+	band,
+	disc = "large",
+	width,
 }: {
-	main: ReactNode;
-	amber: ReactNode;
-}) => (
-	<div
-		style={{
-			width: "100%",
-			height: "100%",
-			display: "flex",
-			gap: 18,
-			padding: 40,
-			background: c.paper,
-			fontFamily: "Body",
-			color: c.ink,
-		}}
-	>
+	children: ReactNode;
+	band: ReactNode;
+	disc?: keyof typeof DISC;
+	/** text column width; the disc owns the rest */
+	width: number;
+}) => {
+	const d = DISC[disc];
+	// visible centre of the disc, minus half the avatar
+	const visibleLeft = OG_SIZE.width - (d.size + d.right);
+	const cx = (visibleLeft + OG_SIZE.width) / 2;
+	const cy = Math.max(d.top, 0) + (d.size + Math.min(d.top, 0)) / 2;
+	const ring = 10;
+	return (
 		<div
 			style={{
-				...tileStyle,
-				flex: 1,
+				position: "relative",
+				width: "100%",
+				height: "100%",
+				display: "flex",
 				flexDirection: "column",
-				justifyContent: "space-between",
-				padding: "52px 56px",
+				background: c.paper,
+				fontFamily: "Body",
+				color: c.ink,
 			}}
-		>
-			{main}
-		</div>
-
-		<div
-			style={{ display: "flex", flexDirection: "column", gap: 18, width: 330 }}
 		>
 			<div
 				style={{
-					...tileStyle,
-					flex: 1,
-					alignItems: "center",
-					justifyContent: "center",
+					position: "absolute",
+					right: d.right,
+					top: d.top,
+					width: d.size,
+					height: d.size,
+					borderRadius: d.size,
+					background: c.amber,
+				}}
+			/>
+			<div
+				style={{
+					position: "absolute",
+					left: cx - d.avatar / 2 - ring,
+					top: cy - d.avatar / 2 - ring,
+					display: "flex",
+					padding: ring,
+					borderRadius: d.avatar + ring * 2,
+					background: c.paper,
 				}}
 			>
-				<div
-					style={{
-						display: "flex",
-						width: 216,
-						height: 216,
-						borderRadius: 216,
-						background: c.disc,
-						border: `6px solid ${c.amber}`,
-					}}
-				>
-					<img
-						src={AVATAR_SRC}
-						width={204}
-						height={204}
-						style={{ borderRadius: 204, objectFit: "cover" }}
-						alt=""
-					/>
-				</div>
+				<img
+					src={AVATAR_SRC}
+					width={d.avatar}
+					height={d.avatar}
+					style={{ borderRadius: d.avatar, objectFit: "cover" }}
+					alt=""
+				/>
 			</div>
+
 			<div
 				style={{
 					display: "flex",
 					flexDirection: "column",
-					justifyContent: "space-between",
-					height: 200,
-					padding: "30px 32px",
-					borderRadius: 32,
-					background: c.amber,
-					color: c.amberInk,
+					justifyContent: "center",
+					flex: 1,
+					width: width + PAD,
+					paddingLeft: PAD,
 				}}
 			>
-				{amber}
+				{children}
+			</div>
+
+			<div
+				style={{
+					display: "flex",
+					justifyContent: "space-between",
+					alignItems: "center",
+					height: BAND,
+					padding: `0 ${PAD}px`,
+					background: c.ink,
+					color: c.paper,
+					fontSize: 24,
+					fontWeight: 600,
+				}}
+			>
+				<div style={{ display: "flex" }}>{new URL(METADATA.url).host}</div>
+				{band}
 			</div>
 		</div>
-	</div>
-);
+	);
+};
 
 export const og = c;
-
-// satori lays a React fragment out as a row; slot contents go in this column instead
-export const OG_SLOT = {
-	display: "flex",
-	flexDirection: "column",
-	justifyContent: "space-between",
-	flex: 1,
-} as const;
-
-/** Name + domain line that closes every main tile. */
-export const OgByline = ({ right }: { right: string }) => (
-	<div
-		style={{
-			display: "flex",
-			justifyContent: "space-between",
-			alignItems: "center",
-			paddingTop: 24,
-			borderTop: `2px solid ${c.rule}`,
-			fontSize: 22,
-			fontWeight: 600,
-			color: c.muted,
-		}}
-	>
-		<div style={{ display: "flex" }}>{new URL(METADATA.url).host}</div>
-		<div style={{ display: "flex" }}>{right}</div>
-	</div>
-);
 
 /** Renders an OG card to PNG bytes for a static endpoint. */
 export async function renderOg(node: ReactNode) {
