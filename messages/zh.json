@@ -41,8 +41,8 @@
 				"body": "上架 Google Play 与 App Store 的 Android 和 iOS 应用。"
 			}
 		},
-		"meta_title": "Teo Wen Long：马来西亚前端工程师与网站开发者",
-		"meta_description": "Teo Wen Long，马来西亚高级前端工程师。在 YTL AI Labs 打造 AI 产品，也为本地企业开发预约、房产与库存管理系统。"
+		"meta_title": "Teo Wen Long：马来西亚高级软件工程师",
+		"meta_description": "Teo Wen Long，马来西亚高级软件工程师。在 YTL AI Labs 打造 AI 产品，也为本地企业开发预约、房产与库存管理系统。"
 	},
 	"stats": {
 		"badge": "我的成就",
@@ -81,7 +81,7 @@
 	},
 	"contact": {
 		"title": "聊一聊",
-		"lede": "在招前端工程师，或需要为企业开发 Web 应用？发邮件最快，我会在一两天内回复。",
+		"lede": "在招软件工程师，或需要为企业开发 Web 应用？发邮件最快，我会在一两天内回复。",
 		"email_label": "邮箱",
 		"copy": "复制",
 		"copied": "已复制",
@@ -103,7 +103,7 @@
 		"sent_success_desc": "内容已预先填好 —— 在邮件应用里点击发送即可。",
 		"send_another": "再写一封",
 		"meta_title": "联系：职位或项目合作",
-		"meta_description": "在招高级前端工程师，或需要为企业开发 Web 应用？发邮件给 Teo Wen Long，一两天内回复。"
+		"meta_description": "在招高级软件工程师，或需要为企业开发 Web 应用？发邮件给 Teo Wen Long，一两天内回复。"
 	},
 	"blog": {
 		"title": "文章",
@@ -122,7 +122,7 @@
 		"back_home": "返回首页"
 	},
 	"rail": {
-		"role": "高级前端工程师",
+		"role": "高级软件工程师",
 		"tagline": "现居马来西亚。在 YTL AI Labs 打造 AI 产品，也为本地企业开发预约、房产与库存管理系统。",
 		"status": "欢迎职位机会与外包项目",
 		"resume": "简历",

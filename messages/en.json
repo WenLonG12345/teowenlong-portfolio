@@ -41,8 +41,8 @@
 				"body": "Android and iOS apps on Google Play and the App Store."
 			}
 		},
-		"meta_title": "Teo Wen Long: Frontend Engineer & Web Developer in Malaysia",
-		"meta_description": "Teo Wen Long, senior frontend engineer in Malaysia. Builds AI products at YTL AI Labs, plus booking, property and inventory systems for local businesses."
+		"meta_title": "Teo Wen Long: Senior Software Engineer in Malaysia",
+		"meta_description": "Teo Wen Long, senior software engineer in Malaysia. Builds AI products at YTL AI Labs, plus booking, property and inventory systems for local businesses."
 	},
 	"stats": {
 		"badge": "My Impact",
@@ -81,7 +81,7 @@
 	},
 	"contact": {
 		"title": "Let's talk",
-		"lede": "Hiring for a frontend role, or need a web app built for your business? Email is fastest. I reply within a day or two.",
+		"lede": "Hiring a software engineer, or need a web app built for your business? Email is fastest. I reply within a day or two.",
 		"email_label": "Email",
 		"copy": "Copy",
 		"copied": "Copied",
@@ -103,7 +103,7 @@
 		"sent_success_desc": "The message is pre-filled — hit send there to reach me.",
 		"send_another": "Write another",
 		"meta_title": "Contact: Hire Me for a Role or Project",
-		"meta_description": "Hiring a senior frontend engineer, or need a web app built for your business in Malaysia? Email Teo Wen Long. Replies within a day or two."
+		"meta_description": "Hiring a senior software engineer, or need a web app built for your business in Malaysia? Email Teo Wen Long. Replies within a day or two."
 	},
 	"blog": {
 		"title": "Writing",
@@ -122,7 +122,7 @@
 		"back_home": "Back to Home"
 	},
 	"rail": {
-		"role": "Senior Frontend Engineer",
+		"role": "Senior Software Engineer",
 		"tagline": "Based in Malaysia. I build AI products at YTL AI Labs, and booking, property and inventory systems for local businesses.",
 		"status": "Open to roles and freelance projects",
 		"resume": "Résumé",

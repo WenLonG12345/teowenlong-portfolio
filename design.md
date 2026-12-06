@@ -37,6 +37,6 @@ Amend it on purpose; it is the rule. Token values live in `src/styles/global.css
   bottom tab bar. Verified at 320 / 375 / 414 / 768.
 
 ## Social
-- OG cards (`src/utils/og.tsx`, `src/utils/og-cards.tsx`): light paper, one amber disc holding the avatar off the
-  right edge, ink band at the foot (domain + status or tags). Big type only: cards are seen at ~500px wide.
-  Posts get their own card with the title; status and role come from `messages/en.json`.
+- OG cards (`src/utils/og.tsx`, `src/utils/og-cards.tsx`): centred identity (amber-ringed avatar, name, role) on
+  light paper. The site card frames it with four project screenshots tilted in from the edges; post cards carry the
+  title instead. Role comes from `messages/en.json`. Cards are seen at ~500px wide: big type only.

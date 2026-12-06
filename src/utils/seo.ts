@@ -13,7 +13,7 @@ export const OG_IMAGE = {
 	url: "/og.png",
 	width: 1200,
 	height: 630,
-	alt: "Teo Wen Long, Senior Frontend Engineer in Malaysia",
+	alt: "Teo Wen Long, Senior Software Engineer in Malaysia",
 };
 
 const [NOW] = CAREER_LIST;
@@ -25,9 +25,9 @@ export const PERSON = {
 	name: METADATA.name,
 	url: METADATA.url,
 	image: abs(localImage("/images/profile_picture.png")?.src ?? "/og.png"),
-	jobTitle: NOW.role,
+	jobTitle: "Senior Software Engineer",
 	description:
-		"Senior frontend engineer in Malaysia building AI products, and freelance web developer building booking, property and inventory systems for local businesses.",
+		"Senior software engineer in Malaysia building AI products, and freelance web developer building booking, property and inventory systems for local businesses.",
 	worksFor: { "@type": "Organization", name: NOW.title, url: NOW.url },
 	alumniOf: { "@type": "CollegeOrUniversity", name: UNI.title, url: UNI.url },
 	address: { "@type": "PostalAddress", addressCountry: "MY" },

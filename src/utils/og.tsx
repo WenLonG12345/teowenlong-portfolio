@@ -1,8 +1,9 @@
 /* Hallmark · component: social-card · genre: modern-minimal · theme: custom amber (site light tokens)
- * concept: cream paper, one amber disc holding the avatar (bleeds off the right edge), ink band at the foot
- * so the card keeps a hard edge in white feeds (LinkedIn, WhatsApp). Few elements, big type: it is seen at ~500px.
+ * concept: centred identity (avatar, name, role) on cream paper; the site card frames it with real project
+ * screenshots tilted in from both edges, so the card shows shipped work before anyone reads a word.
  * type: Bricolage Grotesque 700 (display) + Manrope (body), same pairing as the site
- * contrast: ink on paper 15.1 · muted on paper 6.6 · amber-strong on paper 4.9 · paper on ink 15.1
+ * contrast: ink on paper 15.1 · muted on paper 6.6 · amber-strong on paper 4.9
+ * note: satori sizes boxes content-box; every padded box here sets boxSizing border-box.
  */
 /** @jsxImportSource react */
 // Build-time only: satori turns this JSX into SVG, resvg into PNG. React never reaches the browser.
@@ -22,9 +23,9 @@ const c = {
 	ink: "#1c1a17",
 	muted: "#5e5550",
 	rule: "#e3ddd4",
+	card: "#ffffff",
 	amber: "#ee8c2b",
 	amberStrong: "#a4581e",
-	onInk: "#a59d97",
 };
 
 // Static per-weight TTFs: satori renders a variable font at one weight only.
@@ -41,117 +42,112 @@ export const OG_FONTS = [
 	face("Manrope-600", "Body", 600),
 ];
 
-// ponytail: pre-resized 440px copy of profile_picture.png; re-run sips on it if the photo changes.
-const avatar = readFileSync(join(process.cwd(), "src/assets/og-avatar.jpg"));
-const AVATAR_SRC = `data:image/jpeg;base64,${avatar.toString("base64")}`;
+// ponytail: pre-resized copies in src/assets/og (avatar 440px, shots 640px wide);
+// re-run sips on them if the photo or a screenshot changes.
+const asset = (name: string) =>
+	`data:image/jpeg;base64,${readFileSync(join(process.cwd(), `src/assets/og/${name}.jpg`)).toString("base64")}`;
+const AVATAR_SRC = asset("avatar");
 
-const BAND = 92;
-const PAD = 72;
+// shot frames tilted in from the edges; ~240px of each shows, the centre stays clear
+const SHOTS = [
+	{ name: "regal", left: -210, top: 36, rotate: -7 },
+	{ name: "hercules", left: -170, top: 350, rotate: 5 },
+	{ name: "ilmuchat", right: -200, top: 50, rotate: 6 },
+	{ name: "maggrading", right: -180, top: 360, rotate: -5 },
+].map((s) => ({ ...s, src: asset(s.name) }));
 
-// disc: amber circle anchored off the right edge; avatar centred in its visible part
-const DISC = {
-	large: { size: 560, right: -160, top: -60, avatar: 280 },
-	small: { size: 400, right: -120, top: -130, avatar: 168 },
-};
+export const OgAvatar = ({ size }: { size: number }) => (
+	<div
+		style={{
+			display: "flex",
+			padding: Math.round(size / 20),
+			borderRadius: size,
+			background: c.amber,
+		}}
+	>
+		<img
+			src={AVATAR_SRC}
+			width={size}
+			height={size}
+			style={{ borderRadius: size, objectFit: "cover" }}
+			alt=""
+		/>
+	</div>
+);
 
-/**
- * Frame shared by every OG image. `children` fill the paper area left of the disc,
- * `band` the ink strip at the foot (left: domain, right: whatever the card passes).
- */
+/** Centred frame shared by every OG image; `shots` adds the project screenshots at the edges. */
 export const OgCard = ({
 	children,
-	band,
-	disc = "large",
-	width,
+	shots = false,
 }: {
 	children: ReactNode;
-	band: ReactNode;
-	disc?: keyof typeof DISC;
-	/** text column width; the disc owns the rest */
-	width: number;
-}) => {
-	const d = DISC[disc];
-	// visible centre of the disc, minus half the avatar
-	const visibleLeft = OG_SIZE.width - (d.size + d.right);
-	const cx = (visibleLeft + OG_SIZE.width) / 2;
-	const cy = Math.max(d.top, 0) + (d.size + Math.min(d.top, 0)) / 2;
-	const ring = 10;
-	return (
+	shots?: boolean;
+}) => (
+	<div
+		style={{
+			position: "relative",
+			width: "100%",
+			height: "100%",
+			display: "flex",
+			flexDirection: "column",
+			alignItems: "center",
+			justifyContent: "center",
+			background: c.paper,
+			fontFamily: "Body",
+			color: c.ink,
+		}}
+	>
+		{shots &&
+			SHOTS.map(({ name, src, rotate, ...pos }) => (
+				<div
+					key={name}
+					style={{
+						position: "absolute",
+						...pos,
+						display: "flex",
+						boxSizing: "border-box",
+						padding: 8,
+						background: c.card,
+						border: `2px solid ${c.rule}`,
+						borderRadius: 18,
+						boxShadow: "0 18px 40px rgba(28,26,23,0.16)",
+						transform: `rotate(${rotate}deg)`,
+					}}
+				>
+					<img
+						src={src}
+						width={400}
+						height={210}
+						style={{ borderRadius: 12, objectFit: "cover" }}
+						alt=""
+					/>
+				</div>
+			))}
 		<div
 			style={{
-				position: "relative",
-				width: "100%",
-				height: "100%",
 				display: "flex",
 				flexDirection: "column",
-				background: c.paper,
-				fontFamily: "Body",
-				color: c.ink,
+				alignItems: "center",
+				maxWidth: shots ? 660 : 940,
+				textAlign: "center",
 			}}
 		>
-			<div
-				style={{
-					position: "absolute",
-					right: d.right,
-					top: d.top,
-					width: d.size,
-					height: d.size,
-					borderRadius: d.size,
-					background: c.amber,
-				}}
-			/>
-			<div
-				style={{
-					position: "absolute",
-					left: cx - d.avatar / 2 - ring,
-					top: cy - d.avatar / 2 - ring,
-					display: "flex",
-					padding: ring,
-					borderRadius: d.avatar + ring * 2,
-					background: c.paper,
-				}}
-			>
-				<img
-					src={AVATAR_SRC}
-					width={d.avatar}
-					height={d.avatar}
-					style={{ borderRadius: d.avatar, objectFit: "cover" }}
-					alt=""
-				/>
-			</div>
-
-			<div
-				style={{
-					display: "flex",
-					flexDirection: "column",
-					justifyContent: "center",
-					flex: 1,
-					width: width + PAD,
-					paddingLeft: PAD,
-				}}
-			>
-				{children}
-			</div>
-
-			<div
-				style={{
-					display: "flex",
-					justifyContent: "space-between",
-					alignItems: "center",
-					height: BAND,
-					padding: `0 ${PAD}px`,
-					background: c.ink,
-					color: c.paper,
-					fontSize: 24,
-					fontWeight: 600,
-				}}
-			>
-				<div style={{ display: "flex" }}>{new URL(METADATA.url).host}</div>
-				{band}
-			</div>
+			{children}
 		</div>
-	);
-};
+		<div
+			style={{
+				position: "absolute",
+				bottom: 34,
+				display: "flex",
+				fontSize: 22,
+				fontWeight: 600,
+				color: c.muted,
+			}}
+		>
+			{new URL(METADATA.url).host}
+		</div>
+	</div>
+);
 
 export const og = c;
 
