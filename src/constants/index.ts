@@ -77,6 +77,8 @@ export const SITE_CONFIG = {
 export const PROJECT_LIST: {
 	[x: string]: {
 		name: string;
+		// "YYYY-MM" when known, else "YYYY"; only used to sort, never shown
+		start: string;
 		imageUrl: string;
 		summary: string;
 		summary_zh?: string;
@@ -90,6 +92,7 @@ export const PROJECT_LIST: {
 	"project.works": [
 		{
 			name: "ILMUChat",
+			start: "2026-06",
 			tagline: "AI assistant that speaks Malaysian",
 			tagline_zh: "会说马来西亚话的 AI 助手",
 			imageUrl: "/images/ilmuchat.jpg",
@@ -102,6 +105,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Revocall",
+			start: "2025-08",
 			tagline: "AI voice agents",
 			tagline_zh: "AI 语音代理",
 			imageUrl: "/images/revocall.png",
@@ -114,6 +118,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Reflect ReVa",
+			start: "2025-08",
 			imageUrl: "/images/reva.png",
 			summary:
 				"AI voice agent inside Arab Bank's Reflect mobile banking app, where customers make banking requests in natural language",
@@ -123,6 +128,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Astro News Portals",
+			start: "2022-10",
 			tagline: "2M+ monthly users",
 			tagline_zh: "月活跃用户 200 万+",
 			imageUrl: "/images/astro_vortals.png",
@@ -135,6 +141,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Ecosystem Design System",
+			start: "2022-10",
 			imageUrl: "/images/eco-design-system.png",
 			summary:
 				"Design System built with StorybookJS based on design token and publish as open-source in NPM",
@@ -145,6 +152,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Digital Fortress Assistant Portal",
+			start: "2022-10",
 			imageUrl: "/images/dfap.png",
 			summary:
 				"CMS Assistant Portal for building website with components and make configuration easier",
@@ -154,6 +162,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Chativo",
+			start: "2020-08",
 			imageUrl:
 				"https://play-lh.googleusercontent.com/tgLiP-ZL-sBuZt2RzDU1tN88Cp7NPbdjF7c0311_dui86f1HrAQM0j4gXaRE0pb5zW0=s360-rw",
 			summary:
@@ -164,6 +173,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "ChativoV",
+			start: "2020-08",
 			imageUrl:
 				"https://play-lh.googleusercontent.com/5U5s7sSIuzP6CygPkU2ZYxyOXT-MKv7oiyweGKHgkEgVameOcYt44rnXqCTWZJNZgVqn=s360-rw",
 			summary:
@@ -176,6 +186,7 @@ export const PROJECT_LIST: {
 	"project.freelance": [
 		{
 			name: "Hercules Factory Management System",
+			start: "2026-04",
 			tagline: "Class booking for a Muay Thai gym",
 			tagline_zh: "泰拳馆课程预约系统",
 			imageUrl: "/images/hercules.png",
@@ -188,6 +199,9 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Cheng Yo Garage",
+			tagline: "Chauffeur dispatch and booking",
+			tagline_zh: "包车派车与预约系统",
+			start: "2026-10",
 			imageUrl: "/images/chengyo-garage.webp",
 			summary:
 				"Dispatch platform and bilingual website for Cheng Yo Garage, a Toyota Alphard chauffeur service in Kuala Lumpur: admin dispatch calendar, mobile driver app, fleet renewals, finance and reports, and an EN/中文 booking site with its own CMS",
@@ -205,6 +219,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Regal Global",
+			start: "2026-06",
 			tagline: "Property and tenancy platform",
 			tagline_zh: "房产与租赁管理平台",
 			imageUrl: "/images/regal.png",
@@ -217,6 +232,9 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Regal ERP",
+			tagline: "Agent commission and claims",
+			tagline_zh: "经纪佣金与报销系统",
+			start: "2026-11",
 			imageUrl: "/images/regal-erp.webp",
 			summary:
 				"Back-office ERP for Regal Global's real estate team: sales records, commission calculated across the agent ladder and upline overrides, claims and payout requests, with each agent and leader seeing only their own and their team's numbers",
@@ -234,6 +252,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "TCGKL",
+			start: "2024-11",
 			tagline: "TCG community platform",
 			tagline_zh: "集换式卡牌社区平台",
 			imageUrl: "/images/tcgkl.png",
@@ -253,6 +272,9 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "MagGrading",
+			tagline: "Card grading in Malaysia",
+			tagline_zh: "马来西亚本地卡牌评级",
+			start: "2025-11",
 			imageUrl: "/images/maggrading.webp",
 			summary:
 				"Malaysia-based professional card grading service with human grading against one published standard, QR-verified certificates, and a 3-4 week turnaround, with no overseas shipping for Pokémon, One Piece, Digimon, sports and local cards",
@@ -263,6 +285,9 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "AeroGrading",
+			tagline: "Card grading submissions",
+			tagline_zh: "卡牌评级代送平台",
+			start: "2026-06",
 			imageUrl: "/images/aerograding.jpg",
 			summary:
 				"Malaysian card submission and custody platform that sends collectors' cards to PSA, CGC, Beckett or MAG, with intake photography, restoration quotes, ringgit pricing, and WhatsApp status tracking from intake to return",
@@ -273,6 +298,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "HaiKahLang Inventory Management System",
+			start: "2025",
 			imageUrl: "/images/hkl.png",
 			summary:
 				"Inventory management system for HaiKahLang, a local F&B business in Malaysia, built with React and Golang",
@@ -282,6 +308,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "N1X Space",
+			start: "2026",
 			imageUrl: "/images/n1x-space.png",
 			summary:
 				"Portfolio site for interior designer Nyx Zhu, showing her projects and design approach",
@@ -291,6 +318,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Ideasss",
+			start: "2025",
 			imageUrl: "/images/ideasss.png",
 			summary:
 				"NFT Platform for Creativity and Ideas,  First marketplace to connect demanders and designers through transparent competition",
@@ -301,6 +329,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "3CommasClub NFT",
+			start: "2024",
 			imageUrl: "/images/3commas.png",
 			summary:
 				"NFC business card builder linked with unique NFT. Build business profile embed with NFC that allows others to scan and connect.",
@@ -311,6 +340,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "KlusterX Player Portal",
+			start: "2024",
 			imageUrl: "/images/klusterx_player.png",
 			summary:
 				"Online Gaming Player Portal, built with NextJS, TailwindCSS and MantineUI",
@@ -320,6 +350,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "KlusterX Tenant Portal",
+			start: "2024",
 			imageUrl: "/images/klusterx_tenant.png",
 			summary: "Online Gaming Tenant Portal, built with Ant Design Pro",
 			summary_zh: "在线游戏租户门户，使用 Ant Design Pro 构建。",
@@ -329,6 +360,7 @@ export const PROJECT_LIST: {
 	"project.opensource": [
 		{
 			name: "React Date Dropdown",
+			start: "2024",
 			imageUrl: "/images/date-picker.png",
 			summary:
 				"React Date Dropdown library. Highly customisable and provide individuals components for years, months and days",
@@ -338,6 +370,7 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "CM Script",
+			start: "2024",
 			imageUrl: "/images/cm-script.png",
 			summary: "CLI script for linting your commit message 🎉",
 			summary_zh: "用于检查提交消息的 CLI 脚本 🎉。",
@@ -421,18 +454,18 @@ export const SKILL_LIST = [
 	},
 ];
 
-// projects surfaced as bento tiles on the home page, in order
+// each project tagged with its list key ("project.works" etc.)
 const withCategory = (category: string) =>
 	PROJECT_LIST[category].map((p) => ({ ...p, category }));
-const FREELANCE = withCategory("project.freelance");
-const WORKS = withCategory("project.works");
 
-// freelance leads, work interleaved one-for-one, open source last
+// newest first. Sort is stable, so same-month projects keep their list order.
+// "YYYY" sorts after any "YYYY-MM" of that year (unknown month goes last).
+// ponytail: the five "2024" entries are only "before 2025" (Teo, 2026-12-06); real years would place them exactly
 export const ALL_PROJECTS = [
-	...FREELANCE.flatMap((p, i) => (WORKS[i] ? [p, WORKS[i]] : [p])),
-	...WORKS.slice(FREELANCE.length),
+	...withCategory("project.freelance"),
+	...withCategory("project.works"),
 	...withCategory("project.opensource"),
-];
+].sort((a, b) => b.start.localeCompare(a.start));
 
 type Project = (typeof ALL_PROJECTS)[number];
 
@@ -447,10 +480,13 @@ export const projectAlt = (p: Project, locale = "en") => {
 
 // home tiles: the first one renders wide
 export const FEATURED_PROJECTS = [
-	"Hercules Factory Management System",
-	"ILMUChat",
 	"Regal Global",
+	"Regal ERP",
+	"Cheng Yo Garage",
 	"TCGKL",
+	"MagGrading",
+	"AeroGrading",
+	"Hercules Factory Management System",
 ];
 
 export const CAREER_LIST = [
