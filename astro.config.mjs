@@ -8,6 +8,19 @@ export default defineConfig({
 	// /about, not /about/: matches the URLs already indexed from the Next.js site
 	trailingSlash: "never",
 	build: { format: "file" },
+	// client-work posts moved to the twlworks studio site
+	redirects: Object.fromEntries(
+		[
+			"2026-wrapped",
+			"ai-sales-agent-eval-gate",
+			"card-grading-station-verifiable-certificates",
+			"cashless-event-coins",
+			"commission-engine-golden-examples",
+			"k6-load-testing-convention-day",
+			"outbox-pattern-small-teams",
+			"phased-i18n-feature-flags",
+		].map((slug) => [`/blog/${slug}`, `https://www.twlworks.com/notes/${slug}`]),
+	),
 	i18n: {
 		locales: ["en", "zh"],
 		defaultLocale: "en",
