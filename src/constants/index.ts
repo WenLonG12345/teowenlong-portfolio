@@ -478,16 +478,15 @@ export const projectAlt = (p: Project, locale = "en") => {
 	return `${p.name}: ${line.split(/[.,—，。]/)[0].trim()}`;
 };
 
-// home tiles: the first one renders wide
+// home tiles: the first one renders wide. Picked for range and proof, one per client/domain:
+// scale (TCGKL), hardest logic (Regal ERP), full stack (Cheng Yo), day-job scale and AI (Astro, ILMUChat)
 export const FEATURED_PROJECTS = [
-	"Regal Global",
+	"TCGKL",
 	"Regal ERP",
 	"Cheng Yo Garage",
-	"TCGKL",
-	"MagGrading",
-	"AeroGrading",
-	"Hercules Factory Management System",
-];
+	"Astro News Portals",
+	"ILMUChat",
+]
 
 export const CAREER_LIST = [
 	{

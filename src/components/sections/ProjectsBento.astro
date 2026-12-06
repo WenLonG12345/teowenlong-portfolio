@@ -29,7 +29,7 @@ const zoom =
 	"absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none";
 ---
 
-{/* Home · projects: one wide featured tile, six small ones, and the archive tile (wide at sm only, so neither the 2- nor 3-col grid has a hole). */}
+{/* Home · projects: one wide featured tile, four small ones, and the archive tile across the last row. */}
 <section id="projects" class="flex flex-col gap-4">
 	<div class="flex flex-col gap-1">
 		<h2 class="text-2xl font-bold font-display">{t("home.projects")}</h2>
@@ -103,7 +103,7 @@ const zoom =
 			))
 		}
 
-		<div class="sm:col-span-2 md:col-span-1">
+		<div class="sm:col-span-2 md:col-span-3">
 			<a
 				href={localePath(locale, "/projects")}
 				class={cn(
